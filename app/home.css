@@ -1,0 +1,133 @@
+.profile-nameplate { position: relative; }
+
+.profile-hero { max-width: 60ch; }
+.profile-role {
+  margin-top: 13px;
+  color: var(--link);
+  font-size: clamp(1.12rem, 2vw, 1.65rem);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1.3;
+}
+
+.profile-location { margin-top: 16px; color: var(--muted-foreground); font-size: .8125rem; }
+.profile-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 17px; margin-top: 24px; }
+.profile-actions a,
+.profile-project-jump {
+  display: inline-flex;
+  gap: 8px;
+  min-height: 44px;
+  align-items: center;
+  font-size: .875rem;
+  font-weight: 600;
+}
+.profile-download { padding-inline: 13px; background: var(--primary); color: var(--primary-foreground); }
+.profile-download:hover { text-decoration: underline; text-underline-offset: 4px; }
+.profile-contact-action:hover, .profile-project-jump:hover { text-decoration: underline; text-underline-offset: 4px; }
+.profile-project-jump { position: absolute; bottom: 21px; right: var(--portfolio-gutter); color: var(--link); }
+
+.project-entry + .project-entry { border-top: 1px solid var(--border); }
+
+.project-entry-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px 20px;
+  padding: clamp(24px, 3.5vw, 46px) var(--portfolio-gutter);
+  transition: background-color 180ms ease-out;
+}
+
+.project-entry-link:has(.project-visual) { grid-template-columns: minmax(0, 1fr) minmax(0, 260px) auto; }
+.project-entry-link:hover, .project-entry-link:focus-visible { background: var(--surface-raised); }
+.project-entry-link:focus-visible { outline-offset: -3px; }
+.project-entry h3, .profile-record h3 {
+  font-size: clamp(1.4rem, 3.2vw, 2.2rem);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.25;
+}
+
+.project-entry .project-visual {
+  height: auto;
+  min-height: 133px;
+  padding: 12px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 0;
+}
+.project-entry .service-map { width: 100%; }
+.project-entry .service-grid { gap: 4px; }
+.project-entry .service-grid > div {
+  box-shadow: none;
+  border-radius: 0;
+  background: var(--background);
+  padding: 7px 2px;
+  gap: 3px;
+  font-size: 10px;
+  text-align: center;
+}
+.project-entry .service-grid svg { width: 14px; height: 14px; }
+.project-entry .diagram-caption { display: none; }
+.project-entry .diagram-base { margin-top: 9px; font-size: 10px; }
+
+.project-entry-arrow {
+  grid-column: -2 / -1;
+  grid-row: 1;
+  display: grid;
+  width: 36px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--border);
+  color: var(--link);
+}
+.project-entry-arrow svg { transition: transform 180ms ease-out; }
+.project-entry-link:hover .project-entry-arrow svg,
+.project-entry-link:focus-visible .project-entry-arrow svg { transform: translate(2px, -2px); }
+.project-entry-description {
+  max-width: 52ch;
+  margin-top: 8px;
+  font-size: .9375rem;
+  line-height: 1.7;
+  color: var(--muted-foreground);
+}
+.project-entry-detail, .profile-period {
+  font: .75rem/1.5 var(--font-mono);
+  color: var(--muted-foreground);
+}
+.project-entry-detail { margin-top: 12px; }
+
+.profile-section-content {
+  max-width: 76ch;
+  padding: clamp(22px, 3.5vw, 44px) var(--portfolio-gutter);
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--muted-foreground);
+}
+
+.profile-section-content h3 { color: var(--foreground); font-weight: 600; }
+.profile-about p + p { margin-top: 14px; }
+.profile-record { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between; }
+.profile-experience { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 24px 44px; }
+.profile-experience .profile-record { display: grid; align-content: start; }
+.profile-experience .profile-responsibilities { margin-top: 0; }
+.profile-responsibilities { list-style: disc; padding-left: 19px; margin-top: 16px; }
+.profile-responsibilities li + li { margin-top: 8px; }
+.profile-responsibilities li::marker { color: var(--link); }
+.profile-skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; }
+.profile-skills h3 { margin-bottom: 4px; }
+.profile-language { margin-top: 12px; }
+.profile-contact-links { background: var(--surface-raised); display: flex; flex-wrap: wrap; gap: 0 24px; padding: 20px var(--portfolio-gutter); }
+.profile-contact-links a { display: inline-flex; min-height: 44px; align-items: center; gap: 7px; overflow-wrap: anywhere; }
+.profile-contact-links a:hover { color: var(--link); }
+
+@media (max-width: 767px) {
+  .profile-experience { grid-template-columns: minmax(0, 1fr); }
+  .profile-nameplate { padding-bottom: 21px; }
+  .profile-project-jump { position: static; margin-top: 10px; }
+  .project-entry-link:has(.project-visual) { grid-template-columns: minmax(0, 1fr) auto; }
+  .project-entry .project-visual { grid-row: 2; grid-column: 1 / -1; max-width: 320px; }
+}
+
+@media (max-width: 440px) {
+  .profile-skills { grid-template-columns: minmax(0, 1fr); gap: 15px; }
+}

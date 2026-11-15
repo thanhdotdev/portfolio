@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-14T10:41:22.621Z",
+  "title": "Võ Trung Thành Portfolio",
+  "extensions": {
+    "typographyMeta": {
+      "section-label": {
+        "displayName": "Section label",
+        "purpose": "Full-width section bands."
+      }
+    },
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "767px"
+      },
+      {
+        "name": "small",
+        "value": "440px"
+      },
+      {
+        "name": "desktop-ruler-min-width",
+        "value": "1100px"
+      }
+    ],
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Ocean blue"
+      }
+    }
+  },
+  "components": [],
+  "narrative": {
+    "northStar": "An engineering portfolio with a full-width nameplate",
+    "overview": "A left-aligned introduction leads into full-width project rows. A fixed ruler provides section links and progress on wide screens.",
+    "keyCharacteristics": [
+      "Continuous framing rules",
+      "Shared light and dark color roles",
+      "Interactive desktop ruler with separate progress and preview"
+    ]
+  }
+}

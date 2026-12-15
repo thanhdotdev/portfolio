@@ -6,14 +6,18 @@ type PostRowData = Pick<Post, "slug" | "title" | "description" | "category" | "r
 
 export function PostRow({ post, showDescription = false }: { post: PostRowData; showDescription?: boolean }) {
   return (
-    <article className="post-row">
-      <Link href={`/blog/${post.slug}`} className="post-row-link">
+    <article className="spatial-post-row">
+      <Link href={`/blog/${post.slug}`} className="spatial-post-link">
         <div>
-          <h3 className="post-row-title">{post.title}</h3>
-          {showDescription && <p className="post-row-description">{post.description}</p>}
-          <p className="post-row-meta">{post.category} · {post.readingMinutes} phút đọc{post.demo ? " · Bài mẫu" : ""}</p>
+          <h3 className="spatial-post-title">{post.title}</h3>
+          {showDescription && <p className="spatial-post-desc">{post.description}</p>}
         </div>
-        <ArrowUpRight className="post-row-arrow" size={19} aria-hidden="true" />
+        <div className="spatial-post-right tabular">
+          <span>
+            {post.category} · {post.readingMinutes} phút{post.demo ? " · Mẫu" : ""}
+          </span>
+          <ArrowUpRight className="spatial-post-arrow" size={17} aria-hidden="true" />
+        </div>
       </Link>
     </article>
   );

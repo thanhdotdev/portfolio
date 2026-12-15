@@ -5,10 +5,15 @@ import { usePathname } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import { ArrowUpRight, Menu, Moon, Sun } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTitle, SheetTrigger, SheetDescription, SheetClose } from "@/components/ui/sheet";
+import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
-const links = [{ href: "/", label: "Trang chủ" }, { href: "/#projects", label: "Dự án" }, { href: "/#about", label: "Về mình" }, { href: "/blog", label: "Blog", dot: true }];
+const navLinks = [
+  { href: "/", label: "Trang chủ" },
+  { href: "/#projects", label: "Dự án" },
+  { href: "/#craft", label: "Kinh nghiệm" },
+  { href: "/blog", label: "Blog" },
+];
+
 const subscribe = () => () => {};
 
 export function SiteHeader() {
@@ -17,11 +22,77 @@ export function SiteHeader() {
   const { resolvedTheme, setTheme } = useTheme();
   const mounted = useSyncExternalStore(subscribe, () => true, () => false);
   const dark = mounted && resolvedTheme === "dark";
-  return <header className="site-header"><div className="container header-inner">
-    <Link href="/" className="wordmark" aria-label="Trang chủ portfolio">thành<span className="accent">.</span><span className="wordmark-sub">/ portfolio</span></Link>
-    <nav className="desktop-nav" aria-label="Điều hướng chính">{links.map((link) => <Link key={link.href} href={link.href} className={pathname === link.href || (link.href === "/blog" && pathname.startsWith("/blog/")) ? "active" : ""}>{link.label}{link.dot && <span className="nav-dot" />}</Link>)}</nav>
-    <div className="header-actions"><Button variant="ghost" size="icon" onClick={() => setTheme(dark ? "light" : "dark")} aria-label={dark ? "Bật giao diện sáng" : "Bật giao diện tối"}>{dark ? <Sun /> : <Moon />}</Button><Button variant="outline" className="desktop-contact" asChild><Link href="/#contact">Kết nối <ArrowUpRight size={14} /></Link></Button>
-    <Sheet open={open} onOpenChange={setOpen}><SheetTrigger asChild><Button variant="ghost" size="icon" className="mobile-menu" aria-label="Mở menu"><Menu /></Button></SheetTrigger><SheetContent><SheetTitle className="mt-8 px-6">Khám phá không gian</SheetTitle><SheetDescription className="px-6">Dự án, kinh nghiệm và bài viết công nghệ.</SheetDescription><nav aria-label="Điều hướng di động" className="mobile-nav">{[...links, { href: "/#contact", label: "Kết nối" }].map((link) => <SheetClose key={link.href} asChild><Link href={link.href}>{link.label}<ArrowUpRight size={16} /></Link></SheetClose>)}</nav></SheetContent></Sheet>
-    </div>
-  </div></header>;
+
+  return (
+    <header className="floating-nav-shell">
+      <div className="floating-pill">
+        <Link href="/" className="pill-brand" aria-label="Trang chủ Võ Trung Thành">
+          <span className="pill-dot" aria-hidden="true" />
+          <span>thành.</span>
+        </Link>
+
+        <nav className="pill-links" aria-label="Điều hướng chính">
+          {navLinks.map((link) => {
+            const isActive =
+              link.href === "/"
+                ? pathname === "/"
+                : link.href === "/blog"
+                  ? pathname === "/blog" || pathname.startsWith("/blog/")
+                  : false;
+
+            return (
+              <Link key={link.href} href={link.href} className={isActive ? "active" : undefined}>
+                {link.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <span className="pill-divider" aria-hidden="true" />
+
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            className="pill-icon-btn"
+            onClick={() => setTheme(dark ? "light" : "dark")}
+            aria-label={dark ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"}
+          >
+            {dark ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
+          </button>
+
+          <Link href="/#contact" className="pill-cta">
+            Liên hệ <ArrowUpRight size={14} aria-hidden="true" />
+          </Link>
+
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger asChild>
+              <button
+                type="button"
+                className="pill-icon-btn pill-mobile-btn"
+                aria-label="Mở menu điều hướng"
+              >
+                <Menu size={18} aria-hidden="true" />
+              </button>
+            </SheetTrigger>
+            <SheetContent className="mobile-sheet">
+              <SheetTitle className="mt-8 px-6 text-lg font-semibold">Võ Trung Thành</SheetTitle>
+              <SheetDescription className="px-6">
+                Golang Backend Engineer · Dự án, kinh nghiệm và blog công nghệ.
+              </SheetDescription>
+              <nav aria-label="Điều hướng di động" className="mobile-sheet-nav">
+                {[...navLinks, { href: "/#contact", label: "Liên hệ" }].map((link) => (
+                  <SheetClose key={link.href} asChild>
+                    <Link href={link.href}>
+                      {link.label}
+                      <ArrowUpRight size={16} aria-hidden="true" />
+                    </Link>
+                  </SheetClose>
+                ))}
+              </nav>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </div>
+    </header>
+  );
 }

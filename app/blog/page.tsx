@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { BlogExplorer } from "@/components/blog-explorer";
-import { ScrollRuler } from "@/components/scroll-ruler";
 import { getPosts } from "@/lib/posts";
 
 export const metadata: Metadata = {
@@ -10,17 +9,22 @@ export const metadata: Metadata = {
 
 export default function BlogPage() {
   const posts = getPosts().map(({ slug, title, description, category, tags, readingMinutes, demo }) => ({
-    slug, title, description, category, tags, readingMinutes, demo,
+    slug,
+    title,
+    description,
+    category,
+    tags,
+    readingMinutes,
+    demo,
   }));
 
   return (
-    <>
-      <ScrollRuler />
-      <header id="blog-intro" className="portfolio-intro blog-intro">
-        <h1 className="portfolio-title">Blog công nghệ</h1>
-        <p className="portfolio-summary">Bài viết về Go, phát triển backend và kiến trúc hệ thống.</p>
+    <div className="pb-16">
+      <header className="blog-hero">
+        <h1>Ghi chép kỹ thuật</h1>
+        <p>Bài viết về Go, phát triển backend, kiến trúc hệ thống và những bài học thực tế.</p>
       </header>
       <BlogExplorer posts={posts} />
-    </>
+    </div>
   );
 }

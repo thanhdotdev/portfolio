@@ -1,7 +1,41 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Download } from "lucide-react";
 import { profile } from "@/lib/profile";
 
 export function SiteFooter() {
-  return <footer className="site-footer"><div className="container footer-inner"><Link href="/" className="wordmark">thành<span className="accent">.</span></Link><p>{profile.role}</p><div className="footer-links">{profile.github && <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={13} /></a>}{profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={13} /></a>}<Link href="/blog">Blog <ArrowUpRight size={13} /></Link><a href="#top">Lên đầu trang ↑</a></div><small>© 2026 · Võ Trung Thành</small></div></footer>;
+  return (
+    <footer className="spatial-footer">
+      <div className="spatial-wrap spatial-footer-inner">
+        <div className="flex items-center gap-3">
+          <span className="font-semibold text-foreground">{profile.name}</span>
+          <span>·</span>
+          <span>{profile.role}</span>
+        </div>
+
+        <nav className="spatial-footer-links" aria-label="Liên kết cuối trang">
+          {profile.github && (
+            <a href={profile.github} target="_blank" rel="noopener noreferrer">
+              GitHub <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          )}
+          {profile.linkedin && (
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+              LinkedIn <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          )}
+          <a href={profile.resume} download>
+            Tải CV <Download size={14} aria-hidden="true" />
+          </a>
+          <Link href="/blog">
+            Blog <ArrowUpRight size={14} aria-hidden="true" />
+          </Link>
+          <a href="#top">
+            Đầu trang <ArrowUp size={14} aria-hidden="true" />
+          </a>
+        </nav>
+
+        <small className="tabular">© 2026</small>
+      </div>
+    </footer>
+  );
 }

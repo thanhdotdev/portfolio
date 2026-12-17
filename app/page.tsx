@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { ArrowDownToLine, ArrowUpRight, Mail } from "lucide-react";
+import { ArrowDownToLine, ArrowUpRight, Check } from "lucide-react";
+import { CopyContact } from "@/components/copy-contact";
 import { PostRow } from "@/components/post-row";
-import { ProjectShowcase } from "@/components/project-showcase";
+import { SkillsMatrix } from "@/components/skills-matrix";
 import { getPosts } from "@/lib/posts";
-import { profile, skillGroups } from "@/lib/profile";
+import { profile, projects } from "@/lib/profile";
 
 export default function Home() {
   const posts = getPosts().slice(0, 3);
@@ -30,27 +31,56 @@ export default function Home() {
             Tải CV (PDF) <ArrowDownToLine size={17} aria-hidden="true" />
           </a>
           <a href="#projects" className="spatial-btn-secondary">
-            Khám phá dự án <ArrowUpRight size={16} aria-hidden="true" />
+            Xem dự án <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </div>
       </section>
 
-      {/* Interactive Flagship Showcase */}
+      {/* Projects — Clean CV-Style All-Visible Layout */}
       <section id="projects" className="spatial-section" aria-labelledby="projects-heading">
         <div className="spatial-section-head">
-          <h2 id="projects-heading">Hệ thống đã xây dựng</h2>
+          <h2 id="projects-heading">Dự án đã xây dựng</h2>
           <a href={profile.resume} download className="spatial-section-link">
-            Tóm tắt trong CV <ArrowDownToLine size={15} aria-hidden="true" />
+            Tải bản PDF CV <ArrowDownToLine size={15} aria-hidden="true" />
           </a>
         </div>
 
-        <ProjectShowcase />
+        <div className="project-cv-list">
+          {projects.map((project) => (
+            <article className="project-cv-item" key={project.id}>
+              <div className="project-cv-aside">
+                <h3>{project.title}</h3>
+                <p className="project-cv-category">{project.category}</p>
+                <p className="project-cv-role">{project.role}</p>
+                <ul className="project-cv-tags" aria-label={`Công nghệ sử dụng trong ${project.title}`}>
+                  {project.tags.map((tag) => (
+                    <li key={tag}>{tag}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="project-cv-body">
+                <p className="project-cv-summary">{project.summary}</p>
+                <ul className="project-cv-highlights">
+                  {project.highlights.map((item) => (
+                    <li key={item.label}>
+                      <span className="project-cv-bullet" aria-hidden="true" />
+                      <div>
+                        <strong>{item.label}:</strong> {item.detail}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
       </section>
 
-      {/* Compact Craft & Stack Split */}
+      {/* Experience & Engineering Background */}
       <section id="craft" className="spatial-section" aria-labelledby="craft-heading">
         <div className="spatial-section-head">
-          <h2 id="craft-heading">Kinh nghiệm &amp; Hệ sinh thái</h2>
+          <h2 id="craft-heading">Kinh nghiệm &amp; Quá trình làm việc</h2>
         </div>
 
         <div className="craft-grid">
@@ -60,6 +90,18 @@ export default function Home() {
             </h3>
             <p className="craft-period tabular">{profile.experience.period}</p>
 
+            <ul className="craft-bullets">
+              {profile.experience.responsibilities.map((item) => (
+                <li key={item}>
+                  <Check size={16} aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="craft-surface">
+            <h3>Về mình</h3>
             {profile.about.map((paragraph) => (
               <p className="craft-prose" key={paragraph}>
                 {paragraph}
@@ -72,24 +114,18 @@ export default function Home() {
               </span>
               <span className="tabular">{profile.education.period}</span>
             </div>
-          </div>
-
-          <div className="craft-surface">
-            <h3>Công nghệ cốt lõi</h3>
-            <div className="stack-groups">
-              {skillGroups.map((group) => (
-                <div key={group.title}>
-                  <div className="stack-group-label">{group.title}</div>
-                  <div className="stack-pills">
-                    {group.skills.map((skill) => (
-                      <span key={skill}>{skill}</span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
+            <p className="mt-3 text-sm text-muted-foreground">{profile.languages}</p>
           </div>
         </div>
+      </section>
+
+      {/* Technical Skills */}
+      <section id="skills" className="spatial-section" aria-labelledby="skills-heading">
+        <div className="spatial-section-head">
+          <h2 id="skills-heading">Năng lực kỹ thuật</h2>
+        </div>
+
+        <SkillsMatrix />
       </section>
 
       {/* Writing */}
@@ -112,15 +148,12 @@ export default function Home() {
       <section id="contact" className="spatial-outro" aria-labelledby="contact-heading">
         <h2 id="contact-heading">Sẵn sàng cho hệ thống tiếp theo.</h2>
         <p>
-          Liên hệ trực tiếp qua email hoặc LinkedIn nếu bạn đang tìm kiếm kỹ sư Backend Go tại{" "}
-          {profile.location}.
+          Bấm để sao chép nhanh email/số điện thoại, hoặc kết nối trực tiếp qua LinkedIn nếu bạn
+          đang tìm kiếm Golang Backend Engineer tại {profile.location}.
         </p>
 
         <div className="spatial-outro-actions">
-          <a href={`mailto:${profile.email}`} className="spatial-btn-primary">
-            <Mail size={16} aria-hidden="true" />
-            {profile.email}
-          </a>
+          <CopyContact email={profile.email} phone={profile.phone} />
           <a
             href={profile.linkedin}
             target="_blank"

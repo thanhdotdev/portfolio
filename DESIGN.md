@@ -34,11 +34,11 @@ typography:
 
 ## Overview
 
-A completely redesigned spatial monochrome interface inspired by modern developer platforms (Apple / Linear). Deep obsidian (`#08080a`) is the default dark canvas, paired with a pure white (`#ffffff`) light mode and sharp emerald (`#10b981` / `#059669`) accents.
+A minimal spatial monochrome interface inspired by modern developer platforms (Apple / Linear). Deep obsidian (`#08080a`) is the default dark canvas, paired with a pure white (`#ffffff`) light mode and sharp emerald (`#10b981` / `#059669`) accents.
 
-## Architecture Changes
+## Architecture
 
-- **Floating Pill Navigation:** Replaces traditional full-width sticky headers with a centered translucent pill navbar.
+- **Floating Pill Navigation:** Centered translucent pill navbar with theme toggle and direct contact CTA.
 - **Centered Spatial Hero:** High-contrast display typography with generous whitespace, pill actions, and a subtle emerald status indicator.
-- **Interactive Flagship Showcase:** Replaces stacked project cards and static icon grids with a unified interactive stage where visitors switch between *Giúp Việc Nhanh* and *BUTL* and click individual runtime/migration pipeline layers.
-- **Compact Craft & Stack Split:** Consolidates experience, background, education, and core technologies into two clean spatial surfaces instead of four stacked CV sections.
+- **Interactive Flagship Showcase:** Unified interactive stage where visitors switch between *Giúp Việc Nhanh* and *BUTL* and click individual runtime/migration pipeline layers.
+- **Compact Craft & Stack Split:** Consolidates experience, background, education, and core technologies into two clean spatial surfaces.

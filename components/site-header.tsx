@@ -76,9 +76,6 @@ export function SiteHeader() {
             </SheetTrigger>
             <SheetContent className="mobile-sheet">
               <SheetTitle className="mt-8 px-6 text-lg font-semibold">Võ Trung Thành</SheetTitle>
-              <SheetDescription className="px-6">
-                Golang Backend Engineer · Dự án, kinh nghiệm và blog công nghệ.
-              </SheetDescription>
               <nav aria-label="Điều hướng di động" className="mobile-sheet-nav">
                 {[...navLinks, { href: "/#contact", label: "Liên hệ" }].map((link) => (
                   <SheetClose key={link.href} asChild>

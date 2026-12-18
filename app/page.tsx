@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDownToLine, ArrowUpRight, Check } from "lucide-react";
+import { ArrowDownToLine, ArrowUpRight, Check, Mail, Phone } from "lucide-react";
 import { CopyContact } from "@/components/copy-contact";
 import { PostRow } from "@/components/post-row";
 import { SkillsMatrix } from "@/components/skills-matrix";
@@ -11,20 +11,20 @@ export default function Home() {
 
   return (
     <div className="spatial-wrap">
-      {/* Centered Spatial Hero */}
+      {/* Minimal Left-Aligned Hero */}
       <section className="spatial-hero" aria-labelledby="hero-heading">
         <h1 id="hero-heading" className="spatial-hero-title">
-          {profile.name}
+          <span className="spatial-hero-greeting">Xin chào, mình là</span>
+          <span>{profile.name}</span>
         </h1>
 
-        <p className="spatial-hero-sub">{profile.intro}</p>
+        <p className="spatial-hero-lead">
+          Backend Engineer với <strong>2+ năm kinh nghiệm</strong> xây dựng và vận hành hệ thống backend thực tế.
+        </p>
 
-        <div className="spatial-hero-meta">
-          <span className="spatial-live-dot" aria-hidden="true" />
-          <span>{profile.role}</span>
-          <span>·</span>
-          <span>{profile.location}</span>
-        </div>
+        <p className="spatial-hero-sub">
+          Có kinh nghiệm trong thiết kế microservices Go, điều phối thời gian thực, thanh toán và chuyển đổi hệ thống đang vận hành sang Go mà không gián đoạn dịch vụ.
+        </p>
 
         <div className="spatial-hero-actions">
           <a href={profile.resume} download className="spatial-btn-primary">
@@ -33,6 +33,14 @@ export default function Home() {
           <a href="#projects" className="spatial-btn-secondary">
             Xem dự án <ArrowUpRight size={16} aria-hidden="true" />
           </a>
+          <div className="spatial-hero-socials" aria-label="Liên hệ nhanh">
+            <a href={`mailto:${profile.email}`} className="spatial-icon-link" aria-label={`Gửi email ${profile.email}`} title={profile.email}>
+              <Mail size={17} aria-hidden="true" />
+            </a>
+            <a href={`tel:${profile.phone.replace(/\s+/g, "")}`} className="spatial-icon-link" aria-label={`Gọi ${profile.phone}`} title={profile.phone}>
+              <Phone size={17} aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </section>
 
@@ -40,9 +48,6 @@ export default function Home() {
       <section id="projects" className="spatial-section" aria-labelledby="projects-heading">
         <div className="spatial-section-head">
           <h2 id="projects-heading">Dự án đã xây dựng</h2>
-          <a href={profile.resume} download className="spatial-section-link">
-            Tải bản PDF CV <ArrowDownToLine size={15} aria-hidden="true" />
-          </a>
         </div>
 
         <div className="project-cv-list">

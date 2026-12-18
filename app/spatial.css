@@ -183,35 +183,17 @@
   background: var(--surface);
 }
 
-/* Spatial Centered Hero */
+/* Minimal Left-Aligned Hero */
 .spatial-hero {
-  padding-block: clamp(68px, 10vh, 118px) clamp(52px, 7vh, 84px);
-  text-align: center;
+  padding-block: clamp(88px, 14vh, 148px) clamp(64px, 10vh, 108px);
+  text-align: left;
   display: flex;
   flex-direction: column;
-  align-items: center;
-}
-
-.spatial-hero-title {
-  font-size: clamp(3rem, 7.6vw, 5.75rem);
-  font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -0.035em;
-  max-width: 14ch;
-  text-wrap: balance;
-}
-
-.spatial-hero-sub {
-  margin-top: 24px;
-  max-width: 54ch;
-  font-size: clamp(1.0625rem, 1.7vw, 1.25rem);
-  line-height: 1.65;
-  color: var(--muted-foreground);
-  text-wrap: pretty;
+  align-items: flex-start;
+  max-width: 720px;
 }
 
 .spatial-hero-meta {
-  margin-top: 20px;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -230,12 +212,79 @@
   background: var(--accent-emerald);
 }
 
+.spatial-hero-title {
+  margin-top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: clamp(2.35rem, 4.8vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.spatial-hero-greeting {
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 500;
+  color: var(--muted-foreground);
+  letter-spacing: -0.02em;
+}
+
+.spatial-hero-lead {
+  margin-top: 20px;
+  max-width: 62ch;
+  font-size: clamp(1.0625rem, 1.5vw, 1.2rem);
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--foreground) 84%, var(--muted-foreground));
+  text-wrap: pretty;
+}
+
+.spatial-hero-lead strong {
+  color: var(--foreground);
+  font-weight: 650;
+}
+
+.spatial-hero-sub {
+  margin-top: 10px;
+  max-width: 64ch;
+  font-size: 0.96rem;
+  line-height: 1.68;
+  color: var(--muted-foreground);
+  text-wrap: pretty;
+}
+
 .spatial-hero-actions {
-  margin-top: 36px;
+  margin-top: 28px;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  align-items: center;
+  justify-content: flex-start;
   gap: 12px;
+}
+
+.spatial-hero-socials {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 4px;
+}
+
+.spatial-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted-foreground);
+  transition: color 160ms ease-out, border-color 160ms ease-out, background-color 160ms ease-out;
+}
+
+.spatial-icon-link:hover {
+  color: var(--foreground);
+  border-color: var(--border-strong);
 }
 
 /* Spatial Sections */

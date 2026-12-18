@@ -56,7 +56,7 @@ export const profile = {
     program: "Phát triển phần mềm",
     period: "2021 — 2023",
   },
-  languages: "Tiếng Anh: đọc hiểu tài liệu kỹ thuật.",
+  languages: "Tiếng Anh: đọc hiểu & viết tài liệu kỹ thuật.",
 };
 
 export const skillGroups: SkillGroup[] = [
@@ -64,7 +64,7 @@ export const skillGroups: SkillGroup[] = [
     id: "core",
     title: "Ngôn ngữ & Framework",
     items: [
-      { name: "Go (Golang)", context: "Ngôn ngữ chính để xây dịch vụ backend, API, worker và công cụ vận hành" },
+      { name: "Go (Golang)", context: "Ngôn ngữ chính (Goroutines, Channels, Graceful Shutdown) cho dịch vụ backend, worker và công cụ vận hành" },
       { name: "Gin & GORM", context: "Phát triển REST API và làm việc với cơ sở dữ liệu quan hệ" },
       { name: "Google Wire & Clean Architecture", context: "Tổ chức cấu trúc code rõ ràng, dễ bảo trì và viết test" },
       { name: "Unit & Integration Testing", context: "Viết test tự động cho xác thực, trạng thái đơn, điều phối, thanh toán và webhook" },
@@ -84,8 +84,8 @@ export const skillGroups: SkillGroup[] = [
     id: "data",
     title: "Dữ liệu & Xử lý đồng thời",
     items: [
-      { name: "PostgreSQL & MySQL", context: "Đảm bảo toàn vẹn giao dịch và giữ tương thích dữ liệu khi chuyển đổi hệ thống cũ" },
-      { name: "Redis", context: "Tìm kiếm theo vị trí, lưu phiên đăng nhập, giới hạn tốc độ và điều phối khóa" },
+      { name: "PostgreSQL, MySQL & S3", context: "Đảm bảo toàn vẹn giao dịch, lưu trữ tệp và giữ tương thích dữ liệu khi chuyển đổi hệ thống cũ" },
+      { name: "Redis", context: "Tìm kiếm theo vị trí, Pub/Sub thu hồi phiên, lưu phiên đăng nhập, giới hạn tốc độ và điều phối khóa" },
       { name: "State Machine & Distributed Locking", context: "Quản lý vòng đời ghép đơn và khóa đồng thời để tránh đặt trùng lịch, gửi trùng đơn" },
       { name: "Bảo mật & Distributed Rate Limiting", context: "Đăng nhập OTP/PIN theo thiết bị tin cậy, chặn spam OTP trên nhiều server, JWT và Passkey" },
     ],
@@ -107,25 +107,25 @@ export const projects: Project[] = [
     id: "giup-viec-nhanh",
     title: "Giúp Việc Nhanh",
     category: "Dịch vụ gia đình theo yêu cầu",
-    role: "Backend Engineer",
+    role: "Primary Backend Engineer",
     summary:
-      "Phụ trách chính mảng backend Go xây mới từ đầu cho nền tảng đặt dịch vụ gia đình, kết nối khách hàng, nhân sự và đối tác.",
+      "Nền tảng đặt dịch vụ gia đình theo yêu cầu vận hành các ứng dụng khách hàng, nhân sự và đối tác.",
     tags: ["Go", "Gin", "PostgreSQL", "Redis", "gRPC", "WebSocket", "GitLab CI"],
     highlights: [
       {
         label: "Hệ thống 6 dịch vụ Go",
         detail:
-          "Xây dựng 6 dịch vụ backend (ứng dụng, thanh toán, thời gian thực, nhắn tin, thông báo Firebase/Zalo OA, tải tệp) cùng bộ thư viện dùng chung để thống nhất ghi log, cấu hình và giao tiếp gRPC.",
+          "Thiết kế kiến trúc 6 dịch vụ backend (ứng dụng, thanh toán, thời gian thực, nhắn tin, thông báo FCM/Zalo OA, tải tệp), trực tiếp chốt hợp đồng REST/gRPC với team Mobile và Frontend, đồng thời chuẩn hóa ghi log, cấu hình và graceful shutdown qua thư viện dùng chung.",
       },
       {
         label: "Điều phối & Tránh đặt trùng",
         detail:
-          "Xây cơ chế tìm và xếp hạng nhân sự theo khoảng cách, lịch rảnh và khối lượng việc; dùng State Machine quản lý vòng đời ghép đơn (tránh chuyển trạng thái sai) kết hợp Distributed Locking ở tầng cache và database để tránh đặt trùng lịch và gửi trùng đơn.",
+          "Thiết kế cơ chế tìm và xếp hạng nhân sự theo khoảng cách, lịch rảnh và khối lượng việc; dùng state machine quản lý vòng đời ghép đơn kết hợp distributed locking trên Redis và PostgreSQL để tránh đặt trùng lịch và gửi trùng đơn.",
       },
       {
-        label: "Giao tiếp & Thời gian thực",
+        label: "Giao tiếp & WebSocket Hub",
         detail:
-          "Xây dựng hệ thống nhắn tin đa phương tiện (văn bản, thoại, hình ảnh) và luồng gọi điện trong ứng dụng (đổ chuông, nghe máy, từ chối/hủy, tính thời lượng) theo quyền đơn hàng, kết hợp WebSocket cập nhật vị trí và thời gian hoạt động của nhân sự theo thời gian thực.",
+          "Phát triển hệ thống nhắn tin đa phương tiện, luồng gọi điện trong ứng dụng theo quyền đơn hàng và WebSocket hub xử lý đồng thời (goroutines, channels, Redis Pub/Sub) để cập nhật vị trí, thời gian hoạt động và ngắt kết nối ngay các phiên bị thu hồi.",
       },
       {
         label: "Thanh toán & Đối soát",
@@ -148,14 +148,9 @@ export const projects: Project[] = [
           "Phát triển trợ lý AI nội bộ bằng Go áp dụng multi-step tool calling, lập kế hoạch truy vấn dữ liệu (query planning), quản lý cửa sổ hội thoại theo ngân sách token, ràng buộc cấu trúc đầu ra, lọc dữ liệu nhạy cảm và bộ test đánh giá tự động để đội vận hành hỏi gợi ý và chạy thử phương án điều phối.",
       },
       {
-        label: "Kiểm thử tự động & CI/CD",
+        label: "Kiểm thử, CI/CD & Công cụ vận hành",
         detail:
-          "Viết unit test và integration test cho các luồng xác thực OTP/PIN, chuyển trạng thái đơn, điều phối, thanh toán và gửi webhook, kết hợp GitLab CI kiểm tra tính toàn vẹn bản phát hành và hỗ trợ rollback nhanh.",
-      },
-      {
-        label: "Công cụ vận hành nội bộ",
-        detail:
-          "Làm công cụ vận hành nội bộ để quản lý dịch vụ, xem log trực tiếp và theo dõi tài nguyên Go runtime (goroutines, bộ nhớ heap).",
+          "Thiết lập bộ unit/integration test tự động (xác thực OTP/PIN, trạng thái đơn, điều phối, thanh toán, webhook), quy trình GitLab CI kiểm tra phát hành và rollback nhanh, cùng công cụ vận hành nội bộ xem log trực tiếp và theo dõi goroutines, bộ nhớ heap.",
       },
     ],
   },
@@ -165,7 +160,7 @@ export const projects: Project[] = [
     category: "Nền tảng đặt tài xế & giao vận",
     role: "Backend Engineer",
     summary:
-      "Cùng team chuyển đổi dần hệ sinh thái đặt tài xế lái hộ và giao vận từ Java Spring sang các dịch vụ Go và kết nối đối tác vận tải thời gian thực.",
+      "Nền tảng đặt tài xế lái hộ, gọi xe và giao vận phục vụ hàng trăm nghìn người dùng và hàng nghìn tài xế hoạt động.",
     tags: ["Go", "Gin", "Protobuf", "gRPC", "MySQL", "Redis", "WebSocket"],
     highlights: [
       {
@@ -181,12 +176,12 @@ export const projects: Project[] = [
       {
         label: "Các dịch vụ nghiệp vụ cốt lõi",
         detail:
-          "Phát triển các dịch vụ nghiệp vụ trên nền MySQL hiện có mà không ảnh hưởng app đang chạy: quản lý ví & điểm thưởng có nhật ký đối soát trước–sau, gửi thông báo đa nhóm người dùng (khách hàng, tài xế, đối tác) theo template động & lịch hẹn, và theo dõi phiên đăng nhập cùng trạng thái chuyến đang chạy trên Redis.",
+          "Phát triển các dịch vụ gRPC giữ tương thích ngược với MySQL dùng chung và ứng dụng đang chạy: ví & điểm thưởng có nhật ký đối soát, thông báo đa nhóm người dùng theo lịch hẹn, và theo dõi phiên đăng nhập cùng chuyến đang chạy trên Redis.",
       },
       {
         label: "Tích hợp đối tác Green SM",
         detail:
-          "Viết lại luồng đặt chuyến xe máy và giao hàng kết nối Green SM bằng Go với cơ chế điều hướng request sang Go và chuyển ngược (fallback) về dịch vụ Java cũ khi có lỗi mà vẫn tương thích ngược; đồng bộ trạng thái hai chiều, khóa theo đơn và đọc lại trạng thái mới nhất trước khi cập nhật để tránh ghi đè khi khách hủy đơn cùng lúc tài xế thao tác, giữ đúng trạng thái chuyến và luồng hoàn tiền tài xế.",
+          "Viết lại luồng đặt chuyến xe máy và giao hàng kết nối Green SM bằng Go với cơ chế điều hướng request sang Go và fallback về dịch vụ Java cũ khi có lỗi để tránh gián đoạn đặt chuyến; đồng bộ trạng thái hai chiều, khóa theo đơn và đọc lại trạng thái mới nhất để giữ đúng trạng thái chuyến và luồng hoàn tiền tài xế.",
       },
       {
         label: "Tra cứu phạt nguội",

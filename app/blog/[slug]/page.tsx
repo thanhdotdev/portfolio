@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { PostRow } from "@/components/post-row";
 import { formatDate, getPost, getPosts } from "@/lib/posts";
 
@@ -40,8 +40,18 @@ export default async function ArticlePage({
   const post = getPost((await params).slug);
   if (!post) notFound();
 
-  const related = getPosts()
-    .filter((item) => item.slug !== post.slug)
+  const allPosts = getPosts();
+  const sameSeries = post.series
+    ? allPosts
+        .filter((item) => item.series === post.series)
+        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+    : [];
+  const currentIdx = sameSeries.findIndex((item) => item.slug === post.slug);
+  const prevPost = currentIdx > 0 ? sameSeries[currentIdx - 1] : null;
+  const nextPost = currentIdx >= 0 && currentIdx < sameSeries.length - 1 ? sameSeries[currentIdx + 1] : null;
+
+  const related = allPosts
+    .filter((item) => item.slug !== post.slug && item.slug !== prevPost?.slug && item.slug !== nextPost?.slug)
     .slice(0, 2);
 
   return (
@@ -74,6 +84,29 @@ export default async function ArticlePage({
                 <li key={tag}>#{tag}</li>
               ))}
             </ul>
+          )}
+
+          {(prevPost || nextPost) && (
+            <nav className="series-nav" aria-label="Điều hướng trong series">
+              {prevPost ? (
+                <Link href={`/blog/${prevPost.slug}`} className="series-nav-card">
+                  <span className="series-nav-label">
+                    <ArrowLeft size={14} aria-hidden="true" /> Bài trước trong {post.series}
+                  </span>
+                  <strong>{prevPost.title}</strong>
+                </Link>
+              ) : (
+                <div />
+              )}
+              {nextPost && (
+                <Link href={`/blog/${nextPost.slug}`} className="series-nav-card series-nav-next">
+                  <span className="series-nav-label">
+                    Bài tiếp theo trong {post.series} <ArrowRight size={14} aria-hidden="true" />
+                  </span>
+                  <strong>{nextPost.title}</strong>
+                </Link>
+              )}
+            </nav>
           )}
         </div>
       </article>

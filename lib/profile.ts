@@ -21,6 +21,7 @@ export type Project = {
   title: string;
   category: string;
   role: string;
+  period: string;
   summary: string;
   tags: string[];
   highlights: ProjectHighlight[];
@@ -39,8 +40,8 @@ export const profile = {
   resume: "/cv/VoTrungThanh_Golang_Backend_Engineer.pdf",
   location: "TP. Hồ Chí Minh, Việt Nam",
   about: [
-    "Mình là Backend Engineer với hơn 2 năm kinh nghiệm phát triển và vận hành dịch vụ Go cho các sản phẩm đặt dịch vụ gia đình, đặt tài xế và giao vận. Phần lớn công việc của mình gắn với luồng đơn hàng, điều phối thời gian thực, thanh toán và kết nối với hệ thống đối tác.",
-    "Trọng tâm của mình là hệ sinh thái Go (Gin, GORM, gRPC, WebSocket, PostgreSQL, MySQL, Redis) — từ phụ trách chính mảng backend xây mới cho Giúp Việc Nhanh đến tham gia chuyển đổi hệ thống cũ từ Java Spring sang Go và tích hợp đối tác vận tải trên BUTL & Bship.",
+    "Mình ưu tiên thiết kế hệ thống rõ ràng, dữ liệu nhất quán khi xử lý đồng thời và giữ tương thích ngược an toàn mỗi khi chuyển đổi dịch vụ đang chạy thực tế.",
+    "Ngoài code tính năng, mình thường chủ động viết kiểm thử tự động cho các luồng quan trọng (xác thực, đơn hàng, thanh toán) và làm công cụ vận hành nội bộ để việc phát hành, theo dõi log và rollback luôn nhẹ nhàng.",
   ],
   experience: {
     company: "Fclick Solutions",
@@ -97,7 +98,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "Linux & Công cụ vận hành", context: "Làm công cụ nội bộ quản lý dịch vụ, xem log trực tiếp và theo dõi tài nguyên server" },
       { name: "GitLab CI/CD", context: "Tự động hóa quy trình build, kiểm tra tính toàn vẹn bản phát hành và rollback nhanh" },
       { name: "ZaloPay & Green SM", context: "Tích hợp thanh toán, đối soát hoàn tiền và đồng bộ chuyến đi hai chiều" },
-      { name: "FCM, Zalo OA, Zalo OTP, S3 & Maps", context: "Gửi thông báo đa kênh, lưu trữ tệp và hỗ trợ định vị" },
+      { name: "FCM, Zalo OA & Zalo OTP", context: "Gửi thông báo đa kênh và xác thực OTP cho người dùng, nhân sự và đội vận hành" },
     ],
   },
 ];
@@ -108,6 +109,7 @@ export const projects: Project[] = [
     title: "Giúp Việc Nhanh",
     category: "Dịch vụ gia đình theo yêu cầu",
     role: "Primary Backend Engineer",
+    period: "10/2025 — hiện tại",
     summary:
       "Nền tảng đặt dịch vụ gia đình theo yêu cầu vận hành các ứng dụng khách hàng, nhân sự và đối tác.",
     tags: ["Go", "Gin", "PostgreSQL", "Redis", "gRPC", "WebSocket", "GitLab CI"],
@@ -159,6 +161,7 @@ export const projects: Project[] = [
     title: "BUTL & Bship",
     category: "Nền tảng đặt tài xế & giao vận",
     role: "Backend Engineer",
+    period: "04/2024 — 09/2025",
     summary:
       "Nền tảng đặt tài xế lái hộ, gọi xe và giao vận phục vụ hàng trăm nghìn người dùng và hàng nghìn tài xế hoạt động.",
     tags: ["Go", "Gin", "Protobuf", "gRPC", "MySQL", "Redis", "WebSocket"],

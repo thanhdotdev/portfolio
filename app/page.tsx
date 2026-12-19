@@ -1,13 +1,15 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowDownToLine, ArrowUpRight, Check, Mail, Phone } from "lucide-react";
 import { CopyContact } from "@/components/copy-contact";
-import { PostRow } from "@/components/post-row";
 import { SkillsMatrix } from "@/components/skills-matrix";
-import { getPosts } from "@/lib/posts";
+import { formatDate, getPosts } from "@/lib/posts";
 import { profile, projects } from "@/lib/profile";
 
 export default function Home() {
-  const posts = getPosts().slice(0, 3);
+  const posts = getPosts()
+    .filter((post) => !post.demo)
+    .slice(0, 3);
 
   return (
     <div className="spatial-wrap">
@@ -56,7 +58,9 @@ export default function Home() {
               <div className="project-cv-aside">
                 <h3>{project.title}</h3>
                 <p className="project-cv-category">{project.category}</p>
-                <p className="project-cv-role">{project.role}</p>
+                <p className="project-cv-role">
+                  {project.role} · <span className="tabular">{project.period}</span>
+                </p>
                 <ul className="project-cv-tags" aria-label={`Công nghệ sử dụng trong ${project.title}`}>
                   {project.tags.map((tag) => (
                     <li key={tag}>{tag}</li>
@@ -103,15 +107,6 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-          </div>
-
-          <div className="craft-surface">
-            <h3>Về mình</h3>
-            {profile.about.map((paragraph) => (
-              <p className="craft-prose" key={paragraph}>
-                {paragraph}
-              </p>
-            ))}
 
             <div className="craft-edu">
               <span>
@@ -119,7 +114,16 @@ export default function Home() {
               </span>
               <span className="tabular">{profile.education.period}</span>
             </div>
-            <p className="mt-3 text-sm text-muted-foreground">{profile.languages}</p>
+            <p className="mt-2 text-sm text-muted-foreground">{profile.languages}</p>
+          </div>
+
+          <div className="craft-surface">
+            <h3>Cách làm việc</h3>
+            {profile.about.map((paragraph) => (
+              <p className="craft-prose" key={paragraph}>
+                {paragraph}
+              </p>
+            ))}
           </div>
         </div>
       </section>
@@ -133,28 +137,50 @@ export default function Home() {
         <SkillsMatrix />
       </section>
 
-      {/* Writing */}
-      <section id="writing" className="spatial-section" aria-labelledby="writing-heading">
-        <div className="spatial-section-head">
-          <h2 id="writing-heading">Ghi chép kỹ thuật</h2>
-          <Link href="/blog" className="spatial-section-link">
-            Tất cả bài viết <ArrowUpRight size={15} aria-hidden="true" />
-          </Link>
-        </div>
+      {/* Writing — only shown when real (non-demo) posts exist */}
+      {posts.length > 0 && (
+        <section id="writing" className="spatial-section" aria-labelledby="writing-heading">
+          <div className="spatial-section-head">
+            <h2 id="writing-heading">Ghi chép kỹ thuật</h2>
+            <Link href="/blog" className="spatial-section-link">
+              Tất cả bài viết <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
 
-        <div className="spatial-post-list">
-          {posts.map((post) => (
-            <PostRow key={post.slug} post={post} />
-          ))}
-        </div>
-      </section>
+          <div className="home-blog-grid">
+            {posts.map((post) => (
+              <Link key={post.slug} href={`/blog/${post.slug}`} className="home-blog-card">
+                {post.cover && (
+                  <div className="home-blog-media">
+                    <Image
+                      src={post.cover}
+                      alt={post.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw"
+                    />
+                  </div>
+                )}
+                <div className="home-blog-body">
+                  <h3>{post.title}</h3>
+                  <p>{post.description}</p>
+                  <div className="home-blog-meta tabular">
+                    <time dateTime={post.date}>{formatDate(post.date)}</time>
+                    <span>·</span>
+                    <span>{post.readingMinutes} phút đọc</span>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
-      {/* Spatial Contact Outro */}
+      {/* Left-Aligned Contact Outro */}
       <section id="contact" className="spatial-outro" aria-labelledby="contact-heading">
-        <h2 id="contact-heading">Sẵn sàng cho hệ thống tiếp theo.</h2>
+        <h2 id="contact-heading">Liên hệ &amp; Kết nối</h2>
         <p>
-          Bấm để sao chép nhanh email/số điện thoại, hoặc kết nối trực tiếp qua LinkedIn nếu bạn
-          đang tìm kiếm Golang Backend Engineer tại {profile.location}.
+          Trao đổi trực tiếp qua email, số điện thoại hoặc LinkedIn nếu bạn đang tìm kiếm Golang
+          Backend Engineer tại {profile.location}.
         </p>
 
         <div className="spatial-outro-actions">

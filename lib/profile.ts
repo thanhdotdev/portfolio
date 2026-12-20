@@ -1,14 +1,9 @@
 // Verified production facts from the owner's CVs and confirmed GitLab repositories; zero fabricated metrics.
 
-export type SkillItem = {
-  name: string;
-  context: string;
-};
-
 export type SkillGroup = {
   id: string;
   title: string;
-  items: SkillItem[];
+  items: string[];
 };
 
 export type ProjectHighlight = {
@@ -32,7 +27,7 @@ export const profile = {
   initials: "thành",
   role: "Golang Backend Engineer",
   intro:
-    "Phát triển và vận hành hệ thống backend Go cho các ứng dụng đặt dịch vụ và đặt xe — tập trung vào điều phối, thanh toán, xử lý đồng thời và tích hợp đối tác.",
+    "Backend Engineer với gần 3 năm kinh nghiệm làm hệ thống Go cho các ứng dụng gọi xe và đặt dịch vụ gia đình.",
   email: "thanhvotrung16@gmail.com",
   phone: "036 774 5845",
   github: "",
@@ -48,8 +43,8 @@ export const profile = {
     role: "Backend Engineer",
     period: "04/2024 — hiện tại",
     responsibilities: [
-      "Phụ trách chính mảng backend Go xây mới, kiểm thử tự động và vận hành triển khai cho nền tảng Giúp Việc Nhanh.",
-      "Cùng team chuyển đổi hệ thống BUTL & Bship từ Java Spring sang các dịch vụ Go qua gRPC và xây dựng luồng tích hợp đối tác Green SM.",
+      "Phụ trách chính mảng backend Go cho Giúp Việc Nhanh — từ thiết kế, viết test đến triển khai và vận hành.",
+      "Cùng team chuyển đổi dần hệ thống BUTL & Bship từ Java sang Go qua gRPC và viết lại tích hợp đối tác Green SM.",
     ],
   },
   education: {
@@ -62,44 +57,34 @@ export const profile = {
 
 export const skillGroups: SkillGroup[] = [
   {
-    id: "core",
+    id: "languages",
     title: "Ngôn ngữ & Framework",
-    items: [
-      { name: "Go (Golang)", context: "Ngôn ngữ chính (Goroutines, Channels, Graceful Shutdown) cho dịch vụ backend, worker và công cụ vận hành" },
-      { name: "Gin & GORM", context: "Phát triển REST API và làm việc với cơ sở dữ liệu quan hệ" },
-      { name: "Google Wire & Clean Architecture", context: "Tổ chức cấu trúc code rõ ràng, dễ bảo trì và viết test" },
-      { name: "Unit & Integration Testing", context: "Viết test tự động cho xác thực, trạng thái đơn, điều phối, thanh toán và webhook" },
-    ],
+    items: ["Go", "Gin", "GORM", "Google Wire"],
   },
   {
     id: "architecture",
-    title: "Kiến trúc & Giao tiếp",
-    items: [
-      { name: "Microservices & gRPC", context: "Tách dịch vụ theo nghiệp vụ và quản lý hợp đồng giao tiếp bằng Protobuf" },
-      { name: "WebSocket", context: "Cập nhật trạng thái đơn hàng và vị trí theo thời gian thực" },
-      { name: "Partner APIs & Transactional Outbox", context: "Thiết kế API đối tác theo cơ chế Idempotency và gửi lại webhook an toàn khi gián đoạn" },
-      { name: "LLM Tool-Calling (Go)", context: "Xây trợ lý điều phối nội bộ áp dụng multi-step tool calling, query planning và evals" },
-    ],
+    title: "Kiến trúc & API",
+    items: ["Microservices", "Clean Architecture", "RESTful API", "gRPC", "Protobuf", "WebSocket"],
   },
   {
     id: "data",
-    title: "Dữ liệu & Xử lý đồng thời",
-    items: [
-      { name: "PostgreSQL, MySQL & S3", context: "Đảm bảo toàn vẹn giao dịch, lưu trữ tệp và giữ tương thích dữ liệu khi chuyển đổi hệ thống cũ" },
-      { name: "Redis", context: "Tìm kiếm theo vị trí, Pub/Sub thu hồi phiên, lưu phiên đăng nhập, giới hạn tốc độ và điều phối khóa" },
-      { name: "State Machine & Distributed Locking", context: "Quản lý vòng đời ghép đơn và khóa đồng thời để tránh đặt trùng lịch, gửi trùng đơn" },
-      { name: "Bảo mật & Distributed Rate Limiting", context: "Đăng nhập OTP/PIN theo thiết bị tin cậy, chặn spam OTP trên nhiều server, JWT và Passkey" },
-    ],
+    title: "Dữ liệu & Lưu trữ",
+    items: ["PostgreSQL", "MySQL", "Redis (Geospatial, Pub/Sub, Leases, Sessions)", "Amazon S3"],
   },
   {
-    id: "ops",
-    title: "Vận hành, CI/CD & Tích hợp",
-    items: [
-      { name: "Linux & Công cụ vận hành", context: "Làm công cụ nội bộ quản lý dịch vụ, xem log trực tiếp và theo dõi tài nguyên server" },
-      { name: "GitLab CI/CD", context: "Tự động hóa quy trình build, kiểm tra tính toàn vẹn bản phát hành và rollback nhanh" },
-      { name: "ZaloPay & Green SM", context: "Tích hợp thanh toán, đối soát hoàn tiền và đồng bộ chuyến đi hai chiều" },
-      { name: "FCM, Zalo OA & Zalo OTP", context: "Gửi thông báo đa kênh và xác thực OTP cho người dùng, nhân sự và đội vận hành" },
-    ],
+    id: "reliability",
+    title: "Độ tin cậy & Xử lý đồng thời",
+    items: ["State Machine", "Distributed Locking", "Idempotency", "Transactional Outbox", "ACID Transactions", "Rate Limiting"],
+  },
+  {
+    id: "integrations",
+    title: "Tích hợp",
+    items: ["ZaloPay", "Green SM", "FCM", "Zalo OA / Mini App", "Passkey", "LLM Tool-Calling (Go)"],
+  },
+  {
+    id: "tooling",
+    title: "Kiểm thử & Công cụ",
+    items: ["GitLab CI/CD", "Unit & Integration Testing", "Linux"],
   },
 ];
 
@@ -107,94 +92,84 @@ export const projects: Project[] = [
   {
     id: "giup-viec-nhanh",
     title: "Giúp Việc Nhanh",
-    category: "Dịch vụ gia đình theo yêu cầu",
+    category: "Dịch vụ gia đình & văn phòng",
     role: "Primary Backend Engineer",
     period: "10/2025 — hiện tại",
     summary:
-      "Nền tảng đặt dịch vụ gia đình theo yêu cầu vận hành các ứng dụng khách hàng, nhân sự và đối tác.",
+      "Nền tảng đặt dịch vụ vệ sinh gia đình và văn phòng, gồm app khách hàng, app nhân sự và cổng đối tác.",
     tags: ["Go", "Gin", "PostgreSQL", "Redis", "gRPC", "WebSocket", "GitLab CI"],
     highlights: [
       {
-        label: "Hệ thống 6 dịch vụ Go",
+        label: "Kiến trúc 6 service Go",
         detail:
-          "Thiết kế kiến trúc 6 dịch vụ backend (ứng dụng, thanh toán, thời gian thực, nhắn tin, thông báo FCM/Zalo OA, tải tệp), trực tiếp chốt hợp đồng REST/gRPC với team Mobile và Frontend, đồng thời chuẩn hóa ghi log, cấu hình và graceful shutdown qua thư viện dùng chung.",
+          "Phụ trách thiết kế và vận hành 6 microservices Go. Chốt contract REST/gRPC với team Mobile, Frontend và chuẩn hóa logging, config, graceful shutdown qua các package dùng chung.",
       },
       {
-        label: "Điều phối & Tránh đặt trùng",
+        label: "Điều phối nhân sự theo vị trí",
         detail:
-          "Thiết kế cơ chế tìm và xếp hạng nhân sự theo khoảng cách, lịch rảnh và khối lượng việc; dùng state machine quản lý vòng đời ghép đơn kết hợp distributed locking trên Redis và PostgreSQL để tránh đặt trùng lịch và gửi trùng đơn.",
+          "Làm logic ghép nhân sự theo khoảng cách, lịch rảnh và lượng việc hiện tại; dùng state machine kết hợp khóa trên Redis/PostgreSQL để tránh đặt trùng lịch và gửi trùng đơn.",
       },
       {
-        label: "Giao tiếp & WebSocket Hub",
+        label: "WebSocket thời gian thực",
         detail:
-          "Phát triển hệ thống nhắn tin đa phương tiện, luồng gọi điện trong ứng dụng theo quyền đơn hàng và WebSocket hub xử lý đồng thời (goroutines, channels, Redis Pub/Sub) để cập nhật vị trí, thời gian hoạt động và ngắt kết nối ngay các phiên bị thu hồi.",
+          "Xây WebSocket hub chạy trên Redis Pub/Sub để cập nhật vị trí và trạng thái online của nhân sự, đồng thời ngắt ngay các kết nối cũ khi phiên đăng nhập bị thu hồi.",
       },
       {
-        label: "Thanh toán & Đối soát",
+        label: "Thanh toán ZaloPay & ví",
         detail:
-          "Xây dựng luồng thanh toán và quản lý ví (liên kết ví Token, Gateway và QR nhân sự) trong ACID transactions, kèm xác thực chữ ký callback, nhật ký giao dịch và đối soát hoàn tiền đang chờ để giữ chính xác số dư ví và tránh xử lý trùng giao dịch.",
+          "Làm luồng thanh toán qua ZaloPay và ví nội bộ trong ACID transaction, có kiểm tra chữ ký callback, lưu lịch sử giao dịch và tự động đối soát hoàn tiền để giữ đúng số dư, tránh trừ tiền hai lần.",
       },
       {
         label: "Partner API & Webhook",
         detail:
-          "Xây API cho đối tác với xác thực API key, bảng giá riêng, kiểm tra voucher và tạo đơn theo cơ chế Idempotency; áp dụng mẫu Transactional Outbox để gửi lại webhook có chữ ký xác thực và lưu nhật ký đối soát khi phía đối tác gặp gián đoạn.",
+          "Xây API cho đối tác B2B có API key riêng, bảng giá riêng và hỗ trợ idempotency; dùng transactional outbox kèm cơ chế retry webhook có chữ ký để không bị trùng đơn hay mất callback khi phía đối tác lỗi.",
       },
       {
-        label: "Bảo mật & Đăng nhập",
+        label: "Bảo mật & đăng nhập",
         detail:
-          "Thiết kế luồng đăng nhập kết hợp OTP và mã PIN theo thiết bị tin cậy (thiết bị mới xác thực OTP, thiết bị đã xác thực đăng nhập nhanh bằng PIN; sai PIN quá giới hạn sẽ khóa và yêu cầu khôi phục qua OTP), hỗ trợ quản lý và thu hồi thiết bị, Distributed Rate Limiting chặn spam OTP trên nhiều server, đăng nhập Passkey và Zalo Mini App.",
+          "Thiết kế luồng OTP/PIN theo thiết bị tin cậy, thu hồi thiết bị ngay khi cần và giới hạn tần suất (distributed rate limiting) trên các kênh đăng nhập mobile, Passkey và Zalo Mini App.",
       },
       {
-        label: "AI hỗ trợ điều phối nội bộ",
+        label: "Trợ lý AI nội bộ",
         detail:
-          "Phát triển trợ lý AI nội bộ bằng Go áp dụng multi-step tool calling, lập kế hoạch truy vấn dữ liệu (query planning), quản lý cửa sổ hội thoại theo ngân sách token, ràng buộc cấu trúc đầu ra, lọc dữ liệu nhạy cảm và bộ test đánh giá tự động để đội vận hành hỏi gợi ý và chạy thử phương án điều phối.",
+          "Làm công cụ AI bằng Go giúp admin tra cứu dữ liệu, xem báo cáo và gợi ý gán đơn qua multi-step LLM tool-calling; có kiểm soát token, che thông tin nhạy cảm (PII) và test mô phỏng tự động.",
       },
       {
-        label: "Kiểm thử, CI/CD & Công cụ vận hành",
+        label: "Test, CI/CD & theo dõi runtime",
         detail:
-          "Thiết lập bộ unit/integration test tự động (xác thực OTP/PIN, trạng thái đơn, điều phối, thanh toán, webhook), quy trình GitLab CI kiểm tra phát hành và rollback nhanh, cùng công cụ vận hành nội bộ xem log trực tiếp và theo dõi goroutines, bộ nhớ heap.",
+          "Viết unit/integration test cho các luồng chính, dựng bước kiểm tra và rollback trên GitLab CI, và làm trang nội bộ xem log trực tiếp cùng thông số goroutines, bộ nhớ heap.",
       },
     ],
   },
   {
     id: "butl-bship",
     title: "BUTL & Bship",
-    category: "Nền tảng đặt tài xế & giao vận",
+    category: "Đặt tài xế, gọi xe & giao vận",
     role: "Backend Engineer",
     period: "04/2024 — 09/2025",
     summary:
-      "Nền tảng đặt tài xế lái hộ, gọi xe và giao vận phục vụ hàng trăm nghìn người dùng và hàng nghìn tài xế hoạt động.",
-    tags: ["Go", "Gin", "Protobuf", "gRPC", "MySQL", "Redis", "WebSocket"],
+      "Nền tảng đặt tài xế lái hộ, gọi xe và giao hàng phục vụ hàng trăm nghìn người dùng và hàng nghìn tài xế.",
+    tags: ["Go", "gRPC", "Protobuf", "MySQL", "Redis"],
     highlights: [
       {
-        label: "API Gateway & Luồng chuyến đi",
+        label: "Tách API chuyến đi sang Go",
         detail:
-          "Xây dựng cổng API theo Clean Architecture, chuyển các luồng xử lý cũ từ Java sang Go và xử lý khóa đồng thời cho các thao tác nhận, hủy, hoàn tất chuyến của tài xế.",
+          "Chuyển dần các API chuyến đi chính từ hệ thống Java cũ sang Go API gateway, thêm khóa đồng thời để tránh xung đột khi tài xế nhận, hủy hoặc cập nhật chuyến.",
       },
       {
-        label: "Hợp đồng gRPC cho Go và Java",
+        label: "Tích hợp Green SM",
         detail:
-          "Cùng team quản lý bộ hợp đồng Protobuf tập trung với CI tự sinh thư viện cho Go và Java, giúp dịch vụ cũ và mới giao tiếp ổn định trong giai đoạn chuyển đổi.",
+          "Viết lại luồng gọi xe và giao hàng Green SM bằng Go, có cơ chế fallback tự động về service Java cũ khi gặp lỗi để giữ đúng trạng thái chuyến hai chiều và hoàn tiền.",
       },
       {
-        label: "Các dịch vụ nghiệp vụ cốt lõi",
+        label: "Protobuf dùng chung cho Go & Java",
         detail:
-          "Phát triển các dịch vụ gRPC giữ tương thích ngược với MySQL dùng chung và ứng dụng đang chạy: ví & điểm thưởng có nhật ký đối soát, thông báo đa nhóm người dùng theo lịch hẹn, và theo dõi phiên đăng nhập cùng chuyến đang chạy trên Redis.",
+          "Cùng team quản lý bộ file Protobuf tập trung và tự động sinh code qua CI cho cả Go lẫn Java, tránh lệch interface khi service cũ và mới chạy song song.",
       },
       {
-        label: "Tích hợp đối tác Green SM",
+        label: "Service gRPC tương thích ngược",
         detail:
-          "Viết lại luồng đặt chuyến xe máy và giao hàng kết nối Green SM bằng Go với cơ chế điều hướng request sang Go và fallback về dịch vụ Java cũ khi có lỗi để tránh gián đoạn đặt chuyến; đồng bộ trạng thái hai chiều, khóa theo đơn và đọc lại trạng thái mới nhất để giữ đúng trạng thái chuyến và luồng hoàn tiền tài xế.",
-      },
-      {
-        label: "Tra cứu phạt nguội",
-        detail:
-          "Xây dựng dịch vụ tra cứu phạt nguội cho ứng dụng khách hàng theo Strategy Pattern để tách biệt từng nguồn dữ liệu bên thứ ba và dễ mở rộng nhà cung cấp mới mà không sửa logic lõi.",
-      },
-      {
-        label: "Thư viện nền & Giám sát server",
-        detail:
-          "Đóng góp vào bộ thư viện dùng chung cho các dịch vụ Go và công cụ theo dõi tình trạng server nội bộ.",
+          "Làm các service gRPC bằng Go chạy chung database MySQL và Redis cho phần ví (có log đối soát) và theo dõi chuyến đang chạy, đảm bảo app đang dùng không bị ảnh hưởng trong lúc chuyển đổi.",
       },
     ],
   },

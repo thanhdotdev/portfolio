@@ -21,11 +21,11 @@ export default function Home() {
         </h1>
 
         <p className="spatial-hero-lead">
-          Backend Engineer với <strong>2+ năm kinh nghiệm</strong> xây dựng và vận hành hệ thống backend thực tế.
+          Backend Engineer với <strong>gần 3 năm kinh nghiệm</strong> làm hệ thống Go cho các ứng dụng gọi xe và đặt dịch vụ gia đình.
         </p>
 
         <p className="spatial-hero-sub">
-          Có kinh nghiệm trong thiết kế microservices Go, điều phối thời gian thực, thanh toán và chuyển đổi hệ thống đang vận hành sang Go mà không gián đoạn dịch vụ.
+          Mình có kinh nghiệm về điều phối theo vị trí, thanh toán &amp; ví, và chuyển đổi dần hệ thống Java cũ sang Go khi đang chạy thực tế mà không làm gián đoạn dịch vụ.
         </p>
 
         <div className="spatial-hero-actions">
@@ -179,7 +179,7 @@ export default function Home() {
       <section id="contact" className="spatial-outro" aria-labelledby="contact-heading">
         <h2 id="contact-heading">Liên hệ &amp; Kết nối</h2>
         <p>
-          Trao đổi trực tiếp qua email, số điện thoại hoặc LinkedIn nếu bạn đang tìm kiếm Golang
+          Trao đổi trực tiếp qua email hoặc LinkedIn nếu bạn đang tìm kiếm Golang
           Backend Engineer tại {profile.location}.
         </p>
 

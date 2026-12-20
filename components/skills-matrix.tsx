@@ -6,12 +6,9 @@ export function SkillsMatrix() {
       {skillGroups.map((group) => (
         <div className="skills-domain-card" key={group.id}>
           <h3>{group.title}</h3>
-          <ul className="skills-detail-list">
+          <ul className="skills-chip-list">
             {group.items.map((item) => (
-              <li key={item.name}>
-                <strong>{item.name}</strong>
-                <span>{item.context}</span>
-              </li>
+              <li key={item}>{item}</li>
             ))}
           </ul>
         </div>

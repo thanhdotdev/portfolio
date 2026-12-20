@@ -8,20 +8,17 @@ export function SiteFooter() {
       <div className="spatial-wrap spatial-footer-inner">
         <div className="flex items-center gap-3">
           <span className="font-semibold text-foreground">{profile.name}</span>
-          <span>·</span>
-          <span>{profile.role}</span>
         </div>
 
-        <nav className="spatial-footer-links" aria-label="Liên kết cuối trang">
-          <Link href="/blog">
-            Blog <ArrowUpRight size={14} aria-hidden="true" />
-          </Link>
-          <a href="#top">
-            Đầu trang <ArrowUp size={14} aria-hidden="true" />
-          </a>
-        </nav>
+        <div className="flex items-center gap-3">
+          <nav className="spatial-footer-links" aria-label="Liên kết cuối trang">
+            <a href="#top">
+              Đầu trang <ArrowUp size={14} aria-hidden="true" />
+            </a>
+          </nav>
 
-        <small className="tabular">© 2026</small>
+          <small className="tabular">© 2026</small>
+        </div>
       </div>
     </footer>
   );

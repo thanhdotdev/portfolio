@@ -32,19 +32,19 @@ export function CopyContact({ email, phone }: { email: string; phone: string }) 
         )}
       </button>
 
-      <button
-        type="button"
-        className="spatial-btn-secondary tabular"
-        onClick={() => handleCopy("phone", phone)}
-      >
-        <Phone size={15} aria-hidden="true" />
-        <span>{phone}</span>
-        {copied === "phone" ? (
-          <Check size={15} aria-hidden="true" />
-        ) : (
-          <Copy size={14} aria-hidden="true" className="opacity-70" />
-        )}
-      </button>
+      {/*<button*/}
+      {/*  type="button"*/}
+      {/*  className="spatial-btn-secondary tabular"*/}
+      {/*  onClick={() => handleCopy("phone", phone)}*/}
+      {/*>*/}
+      {/*  <Phone size={15} aria-hidden="true" />*/}
+      {/*  <span>{phone}</span>*/}
+      {/*  {copied === "phone" ? (*/}
+      {/*    <Check size={15} aria-hidden="true" />*/}
+      {/*  ) : (*/}
+      {/*    <Copy size={14} aria-hidden="true" className="opacity-70" />*/}
+      {/*  )}*/}
+      {/*</button>*/}
     </div>
   );
 }

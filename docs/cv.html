@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Võ Trung Thành — Golang Backend Engineer</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 210mm;
+      height: 297mm;
+      background: #ffffff;
+      color: #1f2937;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif;
+      font-size: 9.4pt;
+      line-height: 1.42;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 13mm 14.5mm 12mm 14.5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      overflow: hidden;
+    }
+
+    /* Header */
+    .header {
+      margin-bottom: 10px;
+    }
+
+    .name {
+      font-size: 20pt;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #0f172a;
+      line-height: 1.1;
+    }
+
+    .title {
+      font-size: 10pt;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: #1f6f8b;
+      margin-top: 2px;
+      text-transform: uppercase;
+    }
+
+    .contact {
+      font-size: 8.5pt;
+      color: #4b5563;
+      margin-top: 4px;
+    }
+
+    .contact a {
+      color: #1f6f8b;
+      text-decoration: none;
+    }
+
+    .contact .sep {
+      color: #cbd5e1;
+      margin: 0 5px;
+    }
+
+    /* Sections */
+    .section {
+      margin-top: 11px;
+    }
+
+    .section-title {
+      font-size: 9.1pt;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: #0f172a;
+      border-bottom: 1.2px solid #cbd5e1;
+      padding-bottom: 3px;
+      margin-bottom: 6.5px;
+    }
+
+    .summary {
+      color: #334155;
+      font-size: 9.1pt;
+      line-height: 1.44;
+    }
+
+    /* Skills */
+    .skills-list {
+      list-style: none;
+    }
+
+    .skills-list li {
+      font-size: 8.85pt;
+      line-height: 1.44;
+      margin-bottom: 2.5px;
+      color: #334155;
+    }
+
+    .skills-list li strong {
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    /* Experience */
+    .company-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+
+    .company-name {
+      font-size: 10.6pt;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .company-meta {
+      font-size: 8.5pt;
+      color: #64748b;
+      font-style: italic;
+    }
+
+    .project {
+      margin-top: 6px;
+      margin-left: 8px;
+      padding-left: 8px;
+      border-left: 2px solid #cbd5e1;
+    }
+
+    .project + .project {
+      margin-top: 11px;
+    }
+
+    .project-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .project-name {
+      font-size: 9.3pt;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .project-role {
+      font-weight: 400;
+      font-style: italic;
+      color: #334155;
+    }
+
+    .project-date {
+      font-size: 8.4pt;
+      color: #64748b;
+      font-style: italic;
+    }
+
+    .project-desc {
+      font-size: 8.6pt;
+      color: #475569;
+      font-style: italic;
+      margin-top: 1px;
+      margin-bottom: 4px;
+    }
+
+    .bullets {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .bullets li {
+      position: relative;
+      padding-left: 11px;
+      margin-bottom: 4.5px;
+      font-size: 8.95pt;
+      line-height: 1.4;
+      color: #1f2937;
+    }
+
+    .bullets li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #1f6f8b;
+      font-weight: 700;
+    }
+
+    .bullets li strong {
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    /* Education */
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 8.85pt;
+      color: #1f2937;
+    }
+
+    .edu-row strong {
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    .edu-date {
+      font-size: 8.4pt;
+      color: #64748b;
+      font-style: italic;
+    }
+
+    .lang-row {
+      font-size: 8.8pt;
+      color: #334155;
+      margin-top: 2px;
+    }
+
+    .lang-row strong {
+      color: #0f172a;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div>
+      <!-- HEADER -->
+      <header class="header">
+        <div class="name">VÕ TRUNG THÀNH</div>
+        <div class="title">Golang Backend Engineer</div>
+        <div class="contact">
+          Ho Chi Minh City, Vietnam<span class="sep">|</span>036 774 5845<span class="sep">|</span><a href="mailto:thanhvotrung16@gmail.com">thanhvotrung16@gmail.com</a><span class="sep">|</span><a href="https://www.linkedin.com/in/thanh-vo-trung-a30b73266">LinkedIn</a><span class="sep">|</span><a href="https://thanhvotrung.vercel.app">thanhvotrung.vercel.app</a>
+        </div>
+      </header>
+
+      <!-- SUMMARY -->
+      <section class="section">
+        <h2 class="section-title">Professional Summary</h2>
+        <p class="summary">
+          Backend Engineer with nearly 3 years building concurrent Go microservices for on-demand mobility and home-service marketplaces. Hands-on experience in geospatial dispatch, transactional payment and wallet systems, and zero-downtime migration of legacy Java services to Go in production. Focused on data consistency and reliable releases.
+        </p>
+      </section>
+
+      <!-- TECHNICAL SKILLS -->
+      <section class="section">
+        <h2 class="section-title">Technical Skills</h2>
+        <ul class="skills-list">
+          <li><strong>Languages &amp; Frameworks:</strong> Go, Gin, GORM, Google Wire</li>
+          <li><strong>Architecture &amp; APIs:</strong> Microservices, Clean Architecture, RESTful APIs, gRPC, Protobuf, WebSocket</li>
+          <li><strong>Data &amp; Storage:</strong> PostgreSQL, MySQL, Redis (Geospatial, Pub/Sub, Leases, Sessions), Amazon S3</li>
+          <li><strong>Reliability:</strong> State Machines, Distributed Locking, Idempotency, Transactional Outbox, ACID Transactions, Rate Limiting</li>
+          <li><strong>Integrations:</strong> ZaloPay, Green SM, FCM, Zalo OA/Mini App, Passkey, LLM Tool-Calling (Go)</li>
+          <li><strong>Testing & Tooling:</strong> GitLab CI/CD, Unit &amp; Integration Testing, Linux</li>
+        </ul>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section class="section">
+        <h2 class="section-title">Experience</h2>
+        <div class="company-row">
+          <div class="company-name">Fclick Solutions — Backend Engineer</div>
+          <div class="company-meta">Ho Chi Minh City, Vietnam | Apr 2024 – Present</div>
+        </div>
+
+        <!-- Project 1 -->
+        <div class="project">
+          <div class="project-row">
+            <div class="project-name">Giúp Việc Nhanh <span class="project-role">(Primary Backend Engineer)</span></div>
+            <div class="project-date">Oct 2025 – Present</div>
+          </div>
+          <div class="project-desc">On-demand home and office cleaning marketplace powering customer, staff, and partner applications.</div>
+          <ul class="bullets">
+            <li>Owned backend architecture across <strong>6 Go microservices</strong> from design to production, defining <strong>REST/gRPC contracts</strong> with Mobile and Frontend teams and standardizing logging, config, and graceful shutdown via shared packages.</li>
+            <li>Engineered a <strong>geospatial staff-matching engine</strong> ranking by distance, schedule, and workload, using a state machine and <strong>Redis/PostgreSQL locking</strong> to prevent double-booking and duplicate offers under concurrent demand.</li>
+            <li>Built a <strong>concurrent WebSocket hub</strong> over <strong>Redis Pub/Sub</strong> to stream live staff locations, track online presence, and immediately terminate revoked sessions without stale connections.</li>
+            <li>Implemented <strong>transactional wallet and ZaloPay</strong> payment flows with <strong>ACID guarantees</strong>, callback signature verification, audit logs, and automated refund reconciliation to keep balances consistent and prevent duplicate charges.</li>
+            <li>Delivered <strong>idempotent B2B Partner APIs</strong> with API-key auth and custom pricing, backed by a <strong>transactional outbox</strong> and signed webhook retries to prevent duplicate orders and lost callbacks during partner outages.</li>
+            <li>Hardened account security against brute-force and session abuse using <strong>trusted-device OTP/PIN</strong> flows, instant device revocation, and <strong>distributed rate limiting</strong> across mobile, Passkey, and Zalo Mini App sign-in.</li>
+            <li>Developed an internal <strong>Go AI assistant</strong> for admin lookup, reporting, and order assignment using <strong>multi-step LLM tool-calling</strong> with token budgeting, PII redaction, and automated simulation tests.</li>
+            <li>Strengthened release reliability with automated <strong>unit/integration tests</strong> on critical flows, <strong>GitLab CI verification/rollback</strong> pipelines, and an internal Go runtime console tracking live logs, goroutines, and heap metrics.</li>
+          </ul>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project">
+          <div class="project-row">
+            <div class="project-name">BUTL &amp; Bship</div>
+            <div class="project-date">Apr 2024 – Sep 2025</div>
+          </div>
+          <div class="project-desc">Designated-driver, ride-hailing, and delivery platform serving hundreds of thousands of users and thousands of drivers.</div>
+          <ul class="bullets">
+            <li>Migrated core trip endpoints incrementally from a legacy Java monolith to a <strong>Go API gateway</strong>, adding <strong>concurrent locking</strong> to prevent race conditions on driver trip transitions.</li>
+            <li>Rebuilt the <strong>Green SM</strong> ride and delivery integration in Go with traffic routing and <strong>automatic fallback to legacy Java</strong> on errors, keeping two-way trip states and refunds consistent under concurrent updates.</li>
+            <li>Co-managed <strong>centralized Protobuf contracts</strong> with automated <strong>Go/Java CI code generation</strong>, preventing cross-service schema regressions while legacy and new gRPC services ran in parallel.</li>
+            <li>Delivered backward-compatible <strong>Go gRPC services</strong> over <strong>shared MySQL schemas and Redis</strong> for wallets with audit trails and active trip tracking, allowing live mobile apps to operate uninterrupted during migration.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- EDUCATION -->
+    <section class="section">
+      <h2 class="section-title">Education &amp; Languages</h2>
+      <div class="edu-row">
+        <div><strong>FPT Polytechnic College</strong> — Software Development</div>
+        <div class="edu-date">2021 – 2023</div>
+      </div>
+      <div class="lang-row"><strong>English:</strong> Technical reading &amp; written documentation</div>
+    </section>
+  </div>
+</body>
+</html>

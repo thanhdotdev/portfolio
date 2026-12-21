@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDownToLine, ArrowUpRight, Check, Mail, Phone } from "lucide-react";
 import { CopyContact } from "@/components/copy-contact";
+import { HeroDotCanvas } from "@/components/hero-dot-canvas";
 import { SkillsMatrix } from "@/components/skills-matrix";
 import { formatDate, getPosts } from "@/lib/posts";
 import { profile, projects } from "@/lib/profile";
@@ -13,35 +14,38 @@ export default function Home() {
 
   return (
     <div className="spatial-wrap">
-      {/* Minimal Left-Aligned Hero */}
-      <section className="spatial-hero" aria-labelledby="hero-heading">
-        <h1 id="hero-heading" className="spatial-hero-title">
-          <span className="spatial-hero-greeting">Xin chào, mình là</span>
-          <span>{profile.name}</span>
-        </h1>
+      {/* Minimal Left-Aligned Hero with Optional Dot-Matrix 3D Ripple Backdrop */}
+      <section className="spatial-hero-band" aria-labelledby="hero-heading">
+        <HeroDotCanvas />
+        <div className="spatial-hero">
+          <h1 id="hero-heading" className="spatial-hero-title">
+            <span className="spatial-hero-greeting">Xin chào, mình là</span>
+            <span>{profile.name}</span>
+          </h1>
 
-        <p className="spatial-hero-lead">
-          Backend Engineer với <strong>gần 3 năm kinh nghiệm</strong> làm hệ thống Go cho các ứng dụng gọi xe và đặt dịch vụ gia đình.
-        </p>
+          <p className="spatial-hero-lead">
+            Backend Engineer với <strong>gần 3 năm kinh nghiệm</strong> làm hệ thống Go cho các ứng dụng gọi xe và đặt dịch vụ gia đình.
+          </p>
 
-        <p className="spatial-hero-sub">
-          Mình có kinh nghiệm về điều phối theo vị trí, thanh toán &amp; ví, và chuyển đổi dần hệ thống Java cũ sang Go khi đang chạy thực tế mà không làm gián đoạn dịch vụ.
-        </p>
+          <p className="spatial-hero-sub">
+            Mình có kinh nghiệm về điều phối theo vị trí, thanh toán &amp; ví, và chuyển đổi dần hệ thống Java cũ sang Go khi đang chạy thực tế mà không làm gián đoạn dịch vụ.
+          </p>
 
-        <div className="spatial-hero-actions">
-          <a href={profile.resume} download className="spatial-btn-primary">
-            Tải CV (PDF) <ArrowDownToLine size={17} aria-hidden="true" />
-          </a>
-          <a href="#projects" className="spatial-btn-secondary">
-            Xem dự án <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
-          <div className="spatial-hero-socials" aria-label="Liên hệ nhanh">
-            <a href={`mailto:${profile.email}`} className="spatial-icon-link" aria-label={`Gửi email ${profile.email}`} title={profile.email}>
-              <Mail size={17} aria-hidden="true" />
+          <div className="spatial-hero-actions">
+            <a href={profile.resume} download className="spatial-btn-primary">
+              Tải CV (PDF) <ArrowDownToLine size={17} aria-hidden="true" />
             </a>
-            <a href={`tel:${profile.phone.replace(/\s+/g, "")}`} className="spatial-icon-link" aria-label={`Gọi ${profile.phone}`} title={profile.phone}>
-              <Phone size={17} aria-hidden="true" />
+            <a href="#projects" className="spatial-btn-secondary">
+              Xem dự án <ArrowUpRight size={16} aria-hidden="true" />
             </a>
+            <div className="spatial-hero-socials" aria-label="Liên hệ nhanh">
+              <a href={`mailto:${profile.email}`} className="spatial-icon-link" aria-label={`Gửi email ${profile.email}`} title={profile.email}>
+                <Mail size={17} aria-hidden="true" />
+              </a>
+              <a href={`tel:${profile.phone.replace(/\s+/g, "")}`} className="spatial-icon-link" aria-label={`Gọi ${profile.phone}`} title={profile.phone}>
+                <Phone size={17} aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
       </section>

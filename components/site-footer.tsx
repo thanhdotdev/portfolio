@@ -10,6 +10,10 @@ export function SiteFooter() {
           <span className="font-semibold text-foreground">{profile.name}</span>
         </div>
 
+        {/*<Link href="/blog">*/}
+        {/*  Blog <ArrowUpRight size={14} aria-hidden="true" />*/}
+        {/*</Link>*/}
+
         <div className="flex items-center gap-3">
           <nav className="spatial-footer-links" aria-label="Liên kết cuối trang">
             <a href="#top">

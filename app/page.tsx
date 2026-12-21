@@ -38,14 +38,14 @@ export default function Home() {
             <a href="#projects" className="spatial-btn-secondary">
               Xem dự án <ArrowUpRight size={16} aria-hidden="true" />
             </a>
-            <div className="spatial-hero-socials" aria-label="Liên hệ nhanh">
-              <a href={`mailto:${profile.email}`} className="spatial-icon-link" aria-label={`Gửi email ${profile.email}`} title={profile.email}>
-                <Mail size={17} aria-hidden="true" />
-              </a>
-              <a href={`tel:${profile.phone.replace(/\s+/g, "")}`} className="spatial-icon-link" aria-label={`Gọi ${profile.phone}`} title={profile.phone}>
-                <Phone size={17} aria-hidden="true" />
-              </a>
-            </div>
+            {/*<div className="spatial-hero-socials" aria-label="Liên hệ nhanh">*/}
+            {/*  <a href={`mailto:${profile.email}`} className="spatial-icon-link" aria-label={`Gửi email ${profile.email}`} title={profile.email}>*/}
+            {/*    <Mail size={17} aria-hidden="true" />*/}
+            {/*  </a>*/}
+            {/*  <a href={`tel:${profile.phone.replace(/\s+/g, "")}`} className="spatial-icon-link" aria-label={`Gọi ${profile.phone}`} title={profile.phone}>*/}
+            {/*    <Phone size={17} aria-hidden="true" />*/}
+            {/*  </a>*/}
+            {/*</div>*/}
           </div>
         </div>
       </section>

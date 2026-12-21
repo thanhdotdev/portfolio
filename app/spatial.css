@@ -214,16 +214,37 @@
   height: 48px;
   padding-inline: 22px;
   border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  background: transparent;
+  border: 1px solid rgba(9, 9, 11, 0.14);
+  background: rgba(255, 255, 255, 0.56);
   color: var(--foreground);
   font-size: 0.9375rem;
   font-weight: 600;
-  transition: background-color 180ms ease-out, border-color 180ms ease-out;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  transition: background-color 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out, transform 160ms ease-out;
 }
 
 .spatial-btn-secondary:hover {
-  background: var(--surface);
+  border-color: rgba(9, 9, 11, 0.24);
+  background: rgba(24, 24, 27, 0.045);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 3px 10px rgba(9, 9, 11, 0.05);
+}
+
+.spatial-btn-secondary:active {
+  transform: scale(0.985);
+}
+
+.dark .spatial-btn-secondary {
+  border-color: rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.025);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.dark .spatial-btn-secondary:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 4px 16px rgba(0, 0, 0, 0.28);
 }
 
 /* Minimal Left-Aligned Full-Viewport Hero + Scoped Dot-Matrix Canvas Band */
@@ -367,15 +388,37 @@
   width: 44px;
   height: 44px;
   border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface);
+  border: 1px solid rgba(9, 9, 11, 0.13);
+  background: rgba(255, 255, 255, 0.56);
   color: var(--muted-foreground);
-  transition: color 160ms ease-out, border-color 160ms ease-out, background-color 160ms ease-out;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  transition: color 160ms ease-out, border-color 160ms ease-out, background-color 160ms ease-out, box-shadow 160ms ease-out, transform 160ms ease-out;
 }
 
 .spatial-icon-link:hover {
   color: var(--foreground);
-  border-color: var(--border-strong);
+  border-color: rgba(9, 9, 11, 0.24);
+  background: rgba(24, 24, 27, 0.045);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 3px 10px rgba(9, 9, 11, 0.05);
+}
+
+.spatial-icon-link:active {
+  transform: scale(0.96);
+}
+
+.dark .spatial-icon-link {
+  border-color: rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.025);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.dark .spatial-icon-link:hover {
+  color: var(--foreground);
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 4px 14px rgba(0, 0, 0, 0.28);
 }
 
 /* Spatial Sections */

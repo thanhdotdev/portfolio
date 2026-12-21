@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { ThemeProvider } from "@/components/theme-provider";
-import { SiteHeader } from "@/components/site-header";
+import { MotionEnhancer } from "@/components/motion-enhancer";
 import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 import "./spatial.css";
 
@@ -16,6 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="vi" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body id="top">
         <ThemeProvider>
+          <MotionEnhancer />
           <a href="#main-content" className="skip-link">Chuyển đến nội dung</a>
           <SiteHeader />
           <main id="main-content">{children}</main>

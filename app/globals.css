@@ -157,9 +157,125 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Circular View Transition for Dark / Light toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* 2px top scroll progress bar */
+.scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.scroll-progress-bar {
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: var(--accent-emerald);
+}
+
+/* Sliding active pill inside floating navbar */
+.pill-links {
+  position: relative;
+}
+
+.pill-sliding-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  pointer-events: none;
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, width;
+}
+
+.floating-pill .pill-links a {
+  position: relative;
+  z-index: 1;
+}
+
+.floating-pill .pill-links a:hover,
+.floating-pill .pill-links a.active {
+  background: transparent;
+}
+
+/* Blur-to-sharp entrance (Hero stagger + Scroll reveal) */
+@keyframes blurRevealIn {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+.spatial-hero > * {
+  animation: blurRevealIn 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.spatial-hero > *:nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.spatial-hero > *:nth-child(3) {
+  animation-delay: 130ms;
+}
+
+.spatial-hero > *:nth-child(4) {
+  animation-delay: 190ms;
+}
+
+[data-reveal="hidden"] {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(14px);
+}
+
+[data-reveal="visible"] {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+  transition:
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 540ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .spatial-hero > *,
+  [data-reveal="hidden"],
+  [data-reveal="visible"] {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
   }
 
   *,

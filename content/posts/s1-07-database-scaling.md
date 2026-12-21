@@ -5,7 +5,7 @@ date: "2026-11-19"
 category: "Database"
 series: "Kiến trúc Backend Thực chiến"
 order: 7
-cover: "/blog/s1-07-database-scaling.jpg"
+cover: "/blog/covers/s1-07-database-scaling.jpg"
 tags: ["Database", "System Design", "PostgreSQL", "MySQL", "Partitioning"]
 ---
 Sau 2 năm vận hành trơn tru với đủ mọi "áo giáp" từ Locking, Idempotency, Outbox, Saga đến Redis Cache, hệ thống đặt lịch của bạn đã tăng trưởng mạnh mẽ. Bảng `booking_orders` trong PostgreSQL lúc này vừa cán mốc **500 triệu dòng**, dung lượng ổ đĩa riêng bảng này và các Index đi kèm đã vượt quá **300 GB**.
@@ -18,7 +18,7 @@ Khoan đã. Nếu bạn gật đầu với phương án Sharding ngay lúc đó,
 
 ---
 
-![Minh họa: Bảng booking_orders chạm mốc 500 triệu dòng: Khi nào thêm Read Replica, khi nào Partition, và tại sao đừng vội Sharding quá sớm?](/blog/s1-07-database-scaling.jpg)
+![Minh họa: s1-07-database-scaling](/blog/covers/s1-07-database-scaling.jpg)
 
 ### Hình dung 4 cấp độ mở rộng qua một Thư viện khổng lồ
 

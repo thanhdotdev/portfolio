@@ -5,7 +5,7 @@ date: "2026-11-10"
 category: "System Design"
 series: "Kiến trúc Backend Thực chiến"
 order: 4
-cover: "/blog/s2-04-stateful-websocket-reconnect-storm.jpg"
+cover: "/blog/covers/s1-04-saga-pattern-trong-microservices.jpg"
 tags: ["System Design", "Backend", "Go", "Saga", "Microservices"]
 ---
 Ở phần trước, chúng ta đã dùng Transactional Outbox Pattern để đảm bảo tiền vừa trừ trong `PaymentService` thì sự kiện `PAYMENT_SUCCEEDED` chắc chắn sẽ bay tới `BookingService` dù Kafka có sập. Mọi thứ tưởng chừng đã bất khả xâm phạm.
@@ -18,7 +18,7 @@ Tiền thì đã mất, lịch hẹn thì không có. Để giải quyết bài 
 
 ---
 
-![Minh họa: Tiền đã trừ ở PaymentService, nhưng BookingService lại báo lỗi: Khi tx.Rollback() không còn cứu được bạn](/blog/s2-04-stateful-websocket-reconnect-storm.jpg)
+![Minh họa: s1-04-saga-pattern-trong-microservices](/blog/covers/s1-04-saga-pattern-trong-microservices.jpg)
 
 ### Bản chất của Saga: Chuyến đi du lịch tự túc bị hủy giờ chót
 

@@ -108,7 +108,7 @@ export function SiteHeader() {
     <header className="floating-nav-shell">
       <div className="floating-pill">
         <Link href="/" className="pill-brand" aria-label="Trang chủ Võ Trung Thành">
-          <span className="pill-dot" aria-hidden="true" />
+          {/*<span className="pill-dot" aria-hidden="true" />*/}
           <span>thành.</span>
         </Link>
 

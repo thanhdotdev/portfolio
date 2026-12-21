@@ -5,7 +5,7 @@ date: "2026-11-13"
 category: "Production"
 series: "Kiến trúc Backend Thực chiến"
 order: 5
-cover: "/blog/s1-01-khoa-dong-thoi-concurrency-control-locking.jpg"
+cover: "/blog/covers/s1-05-rate-limiting-circuit-breaker.jpg"
 tags: ["Production", "Backend", "Caching", "Go", "Rate Limiting"]
 ---
 8 giờ tối thứ Sáu, giờ vàng đặt lịch cuối tuần. Đột nhiên, hệ thống cảnh báo trên Slack nổ liên hồi: tỷ lệ lỗi `502 Bad Gateway` vọt lên 80%, khách hàng không thể mở nổi trang danh sách dịch vụ hay xem lịch sử đặt hẹn.
@@ -16,7 +16,7 @@ Mỗi request thanh toán bay tới `PaymentService` đều ôm khư khư một 
 
 ---
 
-![Minh họa: Một đối tác thanh toán chậm 10 giây, sao cả hệ thống Microservices của bạn lại sập theo?](/blog/s1-01-khoa-dong-thoi-concurrency-control-locking.jpg)
+![Minh họa: s1-05-rate-limiting-circuit-breaker](/blog/covers/s1-05-rate-limiting-circuit-breaker.jpg)
 
 ### Bản chất của lá chắn kép: Bảo vệ ở cửa vào và Cầu dao ở cửa ra
 

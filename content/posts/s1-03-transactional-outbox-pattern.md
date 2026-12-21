@@ -5,7 +5,7 @@ date: "2026-11-07"
 category: "System Design"
 series: "Kiến trúc Backend Thực chiến"
 order: 3
-cover: "/blog/s1-03-transactional-outbox-pattern.jpg"
+cover: "/blog/covers/s1-03-transactional-outbox-pattern.jpg"
 tags: ["System Design", "Database", "Go", "Outbox", "Microservices"]
 ---
 Sau khi khóa chặt luồng đặt lịch và chặn đứng lỗi trừ tiền hai lần bằng Idempotency Key, hệ thống của bạn chạy êm ru được vài tuần. Cho đến một tối thứ Bảy, cụm Kafka (hoặc RabbitMQ) bất ngờ gặp sự cố mạng và chập chờn mất 30 giây.
@@ -31,7 +31,7 @@ Dù bạn có đảo thứ tự (đẩy lên Kafka trước rồi mới commit D
 
 ---
 
-![Minh họa: Trừ tiền xong nhưng Kafka sập: Cứu hệ thống khỏi "lời nguyền Dual-Write" bằng Transactional Outbox Pattern](/blog/s1-03-transactional-outbox-pattern.jpg)
+![Minh họa: s1-03-transactional-outbox-pattern](/blog/covers/s1-03-transactional-outbox-pattern.jpg)
 
 ### Bản chất của Transactional Outbox: Hòm thư đi trên bàn làm việc
 

@@ -5,7 +5,7 @@ date: "2026-11-22"
 category: "Production"
 series: "Kiến trúc Backend Thực chiến"
 order: 8
-cover: "/blog/s1-03-transactional-outbox-pattern.jpg"
+cover: "/blog/covers/s1-08-observability-thuc-chien.jpg"
 tags: ["Production", "Backend", "Go", "OpenTelemetry", "Observability"]
 ---
 2 giờ 15 phút sáng Chủ Nhật. Điện thoại đổ chuông liên hồi từ PagerDuty: tỷ lệ phản hồi chậm (P99 Latency) của API tạo lịch hẹn `POST /api/v1/bookings` vừa nhảy vọt từ 180ms lên 5.2 giây.
@@ -18,7 +18,7 @@ Khi hệ thống còn là một khối Monolith, `fmt.Println` hay xem log file 
 
 ---
 
-![Minh họa: 2 giờ sáng báo động đỏ: Request đặt lịch chậm 5 giây, nhưng nó đang tắc ở service nào?](/blog/s1-03-transactional-outbox-pattern.jpg)
+![Minh họa: s1-08-observability-thuc-chien](/blog/covers/s1-08-observability-thuc-chien.jpg)
 
 ### Bộ ba trụ cột Observability qua hình ảnh một ca cấp cứu bệnh viện
 

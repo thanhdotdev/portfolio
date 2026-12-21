@@ -166,7 +166,6 @@ export default function Home() {
                 )}
                 <div className="home-blog-body">
                   <h3>{post.title}</h3>
-                  <p>{post.description}</p>
                   <div className="home-blog-meta tabular">
                     <time dateTime={post.date}>{formatDate(post.date)}</time>
                     <span>·</span>

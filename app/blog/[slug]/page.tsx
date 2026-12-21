@@ -1,12 +1,45 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { isValidElement, type ReactNode } from "react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import { ArticleToc } from "@/components/article-toc";
+import { CodeBlock } from "@/components/code-block";
 import { PostRow } from "@/components/post-row";
+import { createHeadingSlugger, extractHeadings } from "@/lib/headings";
 import { formatDate, getPost, getPosts } from "@/lib/posts";
+
+function extractNodeText(node: ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(extractNodeText).join("");
+  if (isValidElement<{ children?: ReactNode }>(node)) {
+    return extractNodeText(node.props.children);
+  }
+  return "";
+}
+
+function extractCodeLanguage(node: unknown): string | undefined {
+  if (!node || typeof node !== "object") return undefined;
+  const children = (node as { children?: unknown[] }).children;
+  if (!Array.isArray(children)) return undefined;
+  for (const child of children) {
+    if (!child || typeof child !== "object") continue;
+    const props = (child as { properties?: { className?: unknown } }).properties;
+    const cls = props?.className;
+    const list = Array.isArray(cls) ? cls : typeof cls === "string" ? cls.split(/\s+/) : [];
+    for (const item of list) {
+      if (typeof item === "string") {
+        const match = /^language-([a-z0-9_-]+)$/i.exec(item);
+        if (match) return match[1];
+      }
+    }
+  }
+  return undefined;
+}
 
 export function generateStaticParams() {
   return getPosts().map((post) => ({ slug: post.slug }));
@@ -40,22 +73,21 @@ export default async function ArticlePage({
   const post = getPost((await params).slug);
   if (!post) notFound();
 
-  const allPosts = getPosts();
-  const sameSeries = post.series
-    ? allPosts
-        .filter((item) => item.series === post.series)
-        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
-    : [];
-  const currentIdx = sameSeries.findIndex((item) => item.slug === post.slug);
-  const prevPost = currentIdx > 0 ? sameSeries[currentIdx - 1] : null;
-  const nextPost = currentIdx >= 0 && currentIdx < sameSeries.length - 1 ? sameSeries[currentIdx + 1] : null;
+  const tocItems = extractHeadings(post.content);
+  const hasToc = tocItems.length >= 3;
+  const nextHeadingId = createHeadingSlugger();
+  const articleContent = post.cover
+    ? post.content.replace(
+        new RegExp(`^!\\[[^\\]]*\\]\\(${post.cover.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\)\\s*$`, "m"),
+        ""
+      )
+    : post.content;
 
-  const related = allPosts
-    .filter((item) => item.slug !== post.slug && item.slug !== prevPost?.slug && item.slug !== nextPost?.slug)
-    .slice(0, 2);
+  const allPosts = getPosts();
+  const related = allPosts.filter((item) => item.slug !== post.slug).slice(0, 2);
 
   return (
-    <>
+    <div className={hasToc ? "article-shell-toc" : "article-shell"}>
       <article className="article-spatial">
         <Link href="/blog" className="back-pill">
           <ArrowLeft size={15} aria-hidden="true" />
@@ -71,10 +103,46 @@ export default async function ArticlePage({
           </p>
         </header>
 
+        {post.cover && (
+          <figure className="article-cover">
+            <Image
+              src={post.cover}
+              alt={post.title}
+              fill
+              priority
+              sizes="(max-width: 768px) 100vw, 720px"
+            />
+          </figure>
+        )}
+
         <div className="article-body">
           <div className="prose">
-            <Markdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeHighlight]}>
-              {post.content}
+            <Markdown
+              remarkPlugins={[remarkGfm]}
+              rehypePlugins={[rehypeHighlight]}
+              components={{
+                pre: ({ node, ...props }) => (
+                  <CodeBlock language={extractCodeLanguage(node)} {...props} />
+                ),
+                h2: ({ children, ...props }) => {
+                  const id = nextHeadingId(extractNodeText(children));
+                  return (
+                    <h2 id={id} {...props}>
+                      {children}
+                    </h2>
+                  );
+                },
+                h3: ({ children, ...props }) => {
+                  const id = nextHeadingId(extractNodeText(children));
+                  return (
+                    <h3 id={id} {...props}>
+                      {children}
+                    </h3>
+                  );
+                },
+              }}
+            >
+              {articleContent}
             </Markdown>
           </div>
 
@@ -85,44 +153,23 @@ export default async function ArticlePage({
               ))}
             </ul>
           )}
-
-          {(prevPost || nextPost) && (
-            <nav className="series-nav" aria-label="Điều hướng trong series">
-              {prevPost ? (
-                <Link href={`/blog/${prevPost.slug}`} className="series-nav-card">
-                  <span className="series-nav-label">
-                    <ArrowLeft size={14} aria-hidden="true" /> Bài trước trong {post.series}
-                  </span>
-                  <strong>{prevPost.title}</strong>
-                </Link>
-              ) : (
-                <div />
-              )}
-              {nextPost && (
-                <Link href={`/blog/${nextPost.slug}`} className="series-nav-card series-nav-next">
-                  <span className="series-nav-label">
-                    Bài tiếp theo trong {post.series} <ArrowRight size={14} aria-hidden="true" />
-                  </span>
-                  <strong>{nextPost.title}</strong>
-                </Link>
-              )}
-            </nav>
-          )}
         </div>
+
+        {related.length > 0 && (
+          <section className="related-wrap" aria-labelledby="related-posts-heading">
+            <div className="spatial-section-head">
+              <h2 id="related-posts-heading">Bài viết khác</h2>
+            </div>
+            <div className="spatial-post-list">
+              {related.map((item) => (
+                <PostRow key={item.slug} post={item} />
+              ))}
+            </div>
+          </section>
+        )}
       </article>
 
-      {related.length > 0 && (
-        <section className="related-wrap" aria-labelledby="related-posts-heading">
-          <div className="spatial-section-head">
-            <h2 id="related-posts-heading">Bài viết khác</h2>
-          </div>
-          <div className="spatial-post-list">
-            {related.map((item) => (
-              <PostRow key={item.slug} post={item} />
-            ))}
-          </div>
-        </section>
-      )}
-    </>
+      {hasToc && <ArticleToc items={tocItems} />}
+    </div>
   );
 }

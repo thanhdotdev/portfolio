@@ -5,7 +5,7 @@ date: "2026-11-04"
 category: "Backend"
 series: "Kiến trúc Backend Thực chiến"
 order: 2
-cover: "/blog/s1-02-tinh-luy-dang-idempotency-key.jpg"
+cover: "/blog/covers/s1-02-tinh-luy-dang-idempotency-key.jpg"
 tags: ["Backend", "System Design", "Go", "Payment", "Idempotency"]
 ---
 Thứ Sáu cuối tháng, 5 giờ chiều. Một khách hàng đứng trong thang máy, sóng 4G chỉ còn một vạch chập chờn. Họ mở app đặt lịch vừa làm ở phần trước, bấm nút **"Thanh toán 500.000đ"**.
@@ -18,7 +18,7 @@ Trên thực tế, Request đầu tiên không hề chết. Nó đã chạm tớ
 
 ---
 
-![Minh họa: Khách bấm thanh toán 5 lần lúc mạng lag, làm sao để ví chỉ trừ tiền đúng 1 lần?](/blog/s1-02-tinh-luy-dang-idempotency-key.jpg)
+![Minh họa: s1-02-tinh-luy-dang-idempotency-key](/blog/covers/s1-02-tinh-luy-dang-idempotency-key.jpg)
 
 ### Bản chất của Idempotency: Chiếc vé gửi xe có mã vạch
 

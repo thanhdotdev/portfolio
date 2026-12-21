@@ -5,7 +5,7 @@ date: "2026-11-01"
 category: "System Design"
 series: "Kiến trúc Backend Thực chiến"
 order: 1
-cover: "/blog/s1-01-khoa-dong-thoi-concurrency-control-locking.jpg"
+cover: "/blog/covers/s1-01-khoa-dong-thoi-concurrency-control-locking.jpg"
 tags: ["System Design", "Database", "Caching", "Go", "Distributed Lock"]
 ---
 9 giờ sáng thứ Hai, nhóm vận hành nhắn vào kênh chung một câu nghe lạnh cả sống lưng: *"Anh ơi, sao cùng một khung giờ 8h sáng ngày mai mà có tới hai khách đặt trùng một nhân viên thế này?"*
@@ -18,7 +18,7 @@ Nếu bạn đang xây dựng một hệ thống đặt lịch, đặt vé hay �
 
 ---
 
-![Minh họa: Tại sao SELECT ... FOR UPDATE cứu hệ thống đặt lịch của bạn lúc 100 CCU, nhưng lại "bóp cổ" Database ở 10.000 CCU?](/blog/s1-01-khoa-dong-thoi-concurrency-control-locking.jpg)
+![Minh họa: s1-01-khoa-dong-thoi-concurrency-control-locking](/blog/covers/s1-01-khoa-dong-thoi-concurrency-control-locking.jpg)
 
 ### Bản chất của Locking: Chiếc biển báo trước cửa phòng
 

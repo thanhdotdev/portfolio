@@ -5,7 +5,7 @@ date: "2026-11-16"
 category: "Caching"
 series: "Kiến trúc Backend Thực chiến"
 order: 6
-cover: "/blog/s1-06-caching-tren-production.jpg"
+cover: "/blog/covers/s1-06-caching-tren-production.jpg"
 tags: ["Caching", "Production", "Go", "Redis", "Singleflight"]
 ---
 0 giờ 00 phút ngày 12/12. Hệ thống đặt lịch của bạn vừa tung gói ưu đãi *"Tổng vệ sinh cuối năm giảm 50%"*. Trước giờ G, team bạn đã cẩn thận gắn Redis Cache cho API xem chi tiết gói dịch vụ và danh sách khung giờ trống, tự tin rằng 99% lượng đọc sẽ được Redis gánh hết.
@@ -16,7 +16,7 @@ Gắn Redis vào hệ thống chỉ mất 15 phút. Nhưng để tầng Cache kh
 
 ---
 
-![Minh họa: Tại sao đã gắn Redis Cache rồi mà Database vẫn sập đúng 0h00 Flash Sale?](/blog/s1-06-caching-tren-production.jpg)
+![Minh họa: s1-06-caching-tren-production](/blog/covers/s1-06-caching-tren-production.jpg)
 
 ### Điểm mặt bộ ba sát thủ qua hình ảnh quán phở giờ cao điểm
 

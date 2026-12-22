@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { TocItem } from "@/lib/headings";
 
 export function ArticleToc({ items }: { items: TocItem[] }) {
   const [activeId, setActiveId] = useState<string>(items[0]?.id ?? "");
+  const navRef = useRef<HTMLElement | null>(null);
+  const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
 
   useEffect(() => {
     if (items.length === 0) return;
@@ -18,10 +20,12 @@ export function ArticleToc({ items }: { items: TocItem[] }) {
       const elements = getElements();
       if (elements.length === 0) return;
 
-      // If near the very bottom of the page, highlight the last heading
-      const atBottom =
-        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
-      if (atBottom) {
+      const articleEl = document.querySelector(".article-spatial");
+      const reachedArticleEnd = articleEl
+        ? articleEl.getBoundingClientRect().bottom <= window.innerHeight * 0.72
+        : window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+
+      if (reachedArticleEnd) {
         setActiveId(elements[elements.length - 1].id);
         return;
       }
@@ -47,17 +51,40 @@ export function ArticleToc({ items }: { items: TocItem[] }) {
     };
   }, [items]);
 
+  // Keep the active TOC item smoothly inside the scrollable TOC viewport
+  useEffect(() => {
+    const nav = navRef.current;
+    const link = linkRefs.current[activeId];
+    if (!nav || !link) return;
+
+    const navRect = nav.getBoundingClientRect();
+    const linkRect = link.getBoundingClientRect();
+    const pad = 36;
+
+    if (linkRect.top < navRect.top + pad || linkRect.bottom > navRect.bottom - pad) {
+      const targetTop =
+        link.offsetTop - nav.clientHeight * 0.42 + link.clientHeight * 0.5;
+      nav.scrollTo({
+        top: Math.max(0, targetTop),
+        behavior: "smooth",
+      });
+    }
+  }, [activeId]);
+
   if (items.length < 3) return null;
 
   return (
     <aside className="article-toc" aria-label="Mục lục bài viết">
-      <div className="article-toc-inner">
-        <p className="article-toc-title">Mục lục</p>
-        <nav>
+      <p className="article-toc-title">Mục lục</p>
+      <nav ref={navRef} className="article-toc-nav">
+        <div className="article-toc-inner">
           <ul className="article-toc-list">
             {items.map((item) => (
               <li key={item.id} className={item.depth === 1 ? "is-sub" : undefined}>
                 <a
+                  ref={(el) => {
+                    linkRefs.current[item.id] = el;
+                  }}
                   href={`#${item.id}`}
                   className="article-toc-link"
                   aria-current={activeId === item.id ? "location" : undefined}
@@ -67,8 +94,8 @@ export function ArticleToc({ items }: { items: TocItem[] }) {
               </li>
             ))}
           </ul>
-        </nav>
-      </div>
+        </div>
+      </nav>
     </aside>
   );
 }

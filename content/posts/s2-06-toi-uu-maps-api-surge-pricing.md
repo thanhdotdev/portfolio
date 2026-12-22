@@ -5,7 +5,7 @@ date: "2026-12-07"
 category: "Caching"
 series: "Vận hành Hệ thống Quy mô lớn"
 order: 6
-cover: "/blog/s2-06-toi-uu-maps-api-surge-pricing.jpg"
+cover: "/blog/covers/s2-06-toi-uu-maps-api-surge-pricing.jpg"
 tags: ["Caching", "Backend", "Go", "H3", "Pricing"]
 ---
 Hiện tại, hệ thống điều phối của bạn chạy nhanh như điện: tìm ra Top 20 tài xế trong bán kính 1km quanh khách mất chưa tới 15ms. Nhưng niềm vui chỉ kéo dài đúng hai ngày cho đến khi khách hàng bắt đầu phàn nàn.
@@ -16,7 +16,7 @@ Team liền xử lý theo sách giáo khoa: lấy Top 20 tài xế từ H3, gọ
 
 Chưa kịp hoàn hồn thì chiều thứ Sáu trời đổ mưa lớn, lưu lượng đặt xe vọt lên gấp 5 lần. Maps API bắt đầu tăng độ trễ từ 150ms lên 4 giây, kéo theo màn hình báo giá của khách quay vòng tròn không ra tiền cước — còn khu vực Quận 1 thiếu xe trầm trọng nhưng giá vẫn đứng im khiến tài xế tắt app đi về hết. Gọi trực tiếp dịch vụ bản đồ bên thứ 3 cho từng cặp (tài xế, khách hàng) ở quy mô trăm nghìn đơn là cách nhanh nhất để biến doanh thu thành tiền đóng hụi cho nhà cung cấp Maps.
 
-![Minh họa: Hóa đơn Google Maps 15.000$/tháng lúc cao điểm: Lọc thô Haversine, Cache lộ trình theo H3 và cơ chế Surge Pricing chịu tải](/blog/s2-06-toi-uu-maps-api-surge-pricing.jpg)
+![Minh họa: s2-06-toi-uu-maps-api-surge-pricing](/blog/covers/s2-06-toi-uu-maps-api-surge-pricing.jpg)
 
 ## Bản chất bài toán: Phễu lọc 3 tầng & Đồng hồ nhiệt cung-cầu
 

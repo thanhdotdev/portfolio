@@ -62,9 +62,8 @@ export default function Home() {
               <div className="project-cv-aside">
                 <h3>{project.title}</h3>
                 <p className="project-cv-category">{project.category}</p>
-                <p className="project-cv-role">
-                  {project.role} · <span className="tabular">{project.period}</span>
-                </p>
+                <p className="project-cv-role">{project.role}</p>
+                <p className="project-cv-period tabular">{project.period}</p>
                 <ul className="project-cv-tags" aria-label={`Công nghệ sử dụng trong ${project.title}`}>
                   {project.tags.map((tag) => (
                     <li key={tag}>{tag}</li>

@@ -5,7 +5,7 @@ date: "2026-12-09"
 category: "Backend"
 series: "Vận hành Hệ thống Quy mô lớn"
 order: 7
-cover: "/blog/s1-02-tinh-luy-dang-idempotency-key.jpg"
+cover: "/blog/covers/s2-07-priority-queue-dead-token-reaper-sms-fallback.jpg"
 tags: ["Backend", "Production", "Go", "Priority Queue", "FCM"]
 ---
 11h55 trưa thứ Sáu. Tầng điều phối và tầng báo giá đang chạy mượt như nhung: tìm tài xế dưới 15ms, khóa cuốc nguyên tử không trùng một đơn nào, chốt giá xong xuôi chỉ chờ bắn thông báo (Push Notification) về điện thoại bác tài.
@@ -18,7 +18,7 @@ Mở màn hình giám sát NotificationService lên, bạn chết lặng: cả t
 
 Tin báo cuốc mới có hạn sống đúng 30 giây, nhưng nó đang phải đứng xếp hàng sau 400.000 tin khuyến mãi và mất tới 3 phút mới tới lượt được đẩy đi. Chưa hết, gần 35% trong đống 500.000 device token đó đã chết (khách gỡ app từ năm ngoái), khiến Worker tốn hàng đống thời gian gọi FCM nhận về lỗi UNREGISTERED rồi lại tự động Retry mù quáng.Trong một hệ thống vận hành thời gian thực, không phải mọi thông báo đều bình đẳng. Để tin khuyến mãi đi chung đường với tin báo cuốc và OTP chẳng khác nào bắt xe cứu thương xếp hàng sau đoàn xe diễu hành.
 
-![Minh họa: Team Marketing bắn 500.000 tin khuyến mãi làm tài xế nhận báo cuốc trễ 3 phút: Tách làn Priority Queue, dọn Token chết và SMS Fallback](/blog/s1-02-tinh-luy-dang-idempotency-key.jpg)
+![Minh họa: s2-07-priority-queue-dead-token-reaper-sms-fallback](/blog/covers/s2-07-priority-queue-dead-token-reaper-sms-fallback.jpg)
 
 ## Bản chất công cụ: Làn khẩn cấp trên cao tốc & Thùng rác tái chế
 

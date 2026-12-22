@@ -5,7 +5,7 @@ date: "2026-12-11"
 category: "System Design"
 series: "Vận hành Hệ thống Quy mô lớn"
 order: 8
-cover: "/blog/s2-08-distributed-delayed-task-timeout-engine.jpg"
+cover: "/blog/covers/s2-08-distributed-delayed-task-timeout-engine.jpg"
 tags: ["System Design", "Caching", "Go", "Redis", "Scheduler"]
 ---
 19h00 tối thứ Bảy, chiến dịch siêu sale Freeship đẩy lượng đơn đặt đồ ăn trên nền tảng giao vận chạm mốc 120.000 đơn đang hoạt động song song. Trong hệ thống lúc này có hai bộ đếm ngược sống còn chạy ngầm liên tục:
@@ -21,7 +21,7 @@ Khi bảng `orders` phình lên 50 triệu dòng và cụm Backend scale ra 4 Po
 
 ---
 
-![Minh họa: Đừng dùng Cronjob quét DB mỗi phút nữa: Xây dựng Distributed Delayed Task quy mô lớn không bóp nghẹt Database](/blog/s2-08-distributed-delayed-task-timeout-engine.jpg)
+![Minh họa: s2-08-distributed-delayed-task-timeout-engine](/blog/covers/s2-08-distributed-delayed-task-timeout-engine.jpg)
 
 ### Từ lễ tân gõ cửa từng phòng sang bảng đồng hồ báo thức
 

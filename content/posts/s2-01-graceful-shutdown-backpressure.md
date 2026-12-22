@@ -5,7 +5,7 @@ date: "2026-11-25"
 category: "Production"
 series: "Vận hành Hệ thống Quy mô lớn"
 order: 1
-cover: "/blog/s2-08-distributed-delayed-task-timeout-engine.jpg"
+cover: "/blog/covers/s2-01-graceful-shutdown-backpressure.jpg"
 tags: ["Production", "Backend", "Go", "Graceful Shutdown"]
 ---
 17h30 chiều thứ Sáu, Sài Gòn bất ngờ đổ mưa lớn. Trên dashboard của nền tảng giao vận, lượng request đặt xe và giao đồ ăn tăng vọt gấp 5 lần chỉ trong vòng 3 phút.
@@ -18,7 +18,7 @@ Hàng loạt API trả về `502 Bad Gateway`. Khách hàng báo bị trừ ti�
 
 ---
 
-![Minh họa: Mỗi lần deploy là khách kêu mất đơn: Graceful Shutdown và Backpressure để server không "chết chùm" lúc cao điểm](/blog/s2-08-distributed-delayed-task-timeout-engine.jpg)
+![Minh họa: s2-01-graceful-shutdown-backpressure](/blog/covers/s2-01-graceful-shutdown-backpressure.jpg)
 
 ### Tại sao Rate Limiter ngoài cổng vẫn không cứu được server?
 

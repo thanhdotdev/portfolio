@@ -5,7 +5,7 @@ date: "2026-12-05"
 category: "System Design"
 series: "Vận hành Hệ thống Quy mô lớn"
 order: 5
-cover: "/blog/s2-05-geospatial-indexing-realtime-matching.jpg"
+cover: "/blog/covers/s2-05-geospatial-indexing-realtime-matching.jpg"
 tags: ["System Design", "Caching", "Go", "Redis Geo", "H3"]
 ---
 Ở phần trước, chúng ta đã dựng xong tầng WebSocket Gateway đủ sức nuốt trọn 100.000 tài xế bắn tọa độ GPS mỗi 3 giây mà RAM vẫn phẳng lì. Cảm giác lúc đó khá tự tin: dữ liệu vị trí đã về tới server êm ru, giờ chỉ việc tìm bác tài gần khách nhất rồi ghép cuốc là xong.
@@ -18,7 +18,7 @@ Chưa hết, ở những cuốc lọt qua được, tổng đài nhận phản h
 
 Vấn đề không nằm ở việc nhận GPS nữa. Vấn đề nằm ở bài toán lập chỉ mục không gian (Geospatial Indexing) và điều phối đồng thời (Real-time Matching) ở tốc độ cao.
 
-![Minh họa: 100.000 tài xế di chuyển liên tục: Tìm tài xế gần nhất dưới 20ms với Redis GEO, Uber H3 và bài toán chống bắn trùng cuốc](/blog/s2-05-geospatial-indexing-realtime-matching.jpg)
+![Minh họa: s2-05-geospatial-indexing-realtime-matching](/blog/covers/s2-05-geospatial-indexing-realtime-matching.jpg)
 
 ## Tại sao PostgreSQL + PostGIS "gãy cánh" với tài xế di động?
 

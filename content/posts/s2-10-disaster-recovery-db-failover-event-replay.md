@@ -5,7 +5,7 @@ date: "2026-12-13"
 category: "Production"
 series: "Vận hành Hệ thống Quy mô lớn"
 order: 10
-cover: "/blog/s2-10-disaster-recovery-db-failover-event-replay.jpg"
+cover: "/blog/covers/s2-10-disaster-recovery-db-failover-event-replay.jpg"
 tags: ["Production", "Database", "PostgreSQL", "Failover"]
 ---
 21h05 tối Chủ Nhật, đúng giờ cao điểm đặt đồ ăn đêm. Cụm Availability Zone A (AZ-A) chứa con PostgreSQL Primary của nền tảng giao vận bất ngờ mất kết nối mạng chập chờn rồi sập nguồn.
@@ -20,7 +20,7 @@ Nhưng 2 phút sau, kênh Slack trực chiến bắt đầu nổ đỏ rực:
 
 Khôi phục được hạ tầng chạy lại chỉ mới là một nửa của Disaster Recovery. Nửa khó hơn gấp mười lần là đảm bảo lúc chuyển giao quyền lực không đẻ ra hai sự thật song song, và lúc tua lại quá khứ không vô tình kích hoạt lại những hành động đã xảy ra ngoài đời thực.
 
-![Minh họa: 21h tối Chủ Nhật rớt Primary DB: Chống Split-brain, trị Connection Pool "bám" node cũ và Replay Kafka không làm nổ tổng đài](/blog/s2-10-disaster-recovery-db-failover-event-replay.jpg)
+![Minh họa: s2-10-disaster-recovery-db-failover-event-replay](/blog/covers/s2-10-disaster-recovery-db-failover-event-replay.jpg)
 
 ## Bản chất bài toán: Ba vết nứt chết người khi hệ thống "chết đi sống lại"
 

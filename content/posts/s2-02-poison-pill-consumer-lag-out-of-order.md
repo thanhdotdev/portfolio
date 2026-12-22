@@ -5,7 +5,7 @@ date: "2026-11-28"
 category: "Production"
 series: "Vận hành Hệ thống Quy mô lớn"
 order: 2
-cover: "/blog/s1-03-transactional-outbox-pattern.jpg"
+cover: "/blog/covers/s2-02-poison-pill-consumer-lag-out-of-order.jpg"
 tags: ["Production", "System Design", "Go", "Messaging", "DLQ"]
 ---
 12h15 trưa thứ Ba, đỉnh điểm giờ đặt cơm và giao hàng siêu tốc. Hệ thống vẫn nhận đơn mới ầm ầm, nhưng toàn bộ màn hình app khách hàng đứng im ở trạng thái *"Đang tìm tài xế"* suốt 20 phút.
@@ -22,7 +22,7 @@ Hoảng quá, một bạn trong team vội cấu hình tăng gấp 3 số Pod Co
 
 ---
 
-![Minh họa: Một message lỗi làm tắc cả triệu đơn hàng: Xử lý Poison Pill, Consumer Lag và sự kiện đến sai thứ tự](/blog/s1-03-transactional-outbox-pattern.jpg)
+![Minh họa: s2-02-poison-pill-consumer-lag-out-of-order](/blog/covers/s2-02-poison-pill-consumer-lag-out-of-order.jpg)
 
 ### Tại sao một bản ghi lỗi lại làm tắc cả băng chuyền?
 

@@ -5,7 +5,7 @@ date: "2026-12-12"
 category: "Backend"
 series: "Vận hành Hệ thống Quy mô lớn"
 order: 9
-cover: "/blog/s2-09-double-entry-ledger-automated-reconciliation.jpg"
+cover: "/blog/covers/s2-09-double-entry-ledger-automated-reconciliation.jpg"
 tags: ["Backend", "Database", "Go", "Ledger", "Payment"]
 ---
 9h00 sáng thứ Hai, chị kế toán trưởng gõ cửa phòng kỹ thuật với bảng sao kê cuối tuần từ cổng ví điện tử đối tác. Tổng số tiền đối tác chuyển về tài khoản ngân hàng công ty **chênh lệch đúng 4.520.000 VNĐ** so với tổng doanh thu hiển thị trên hệ thống quản trị giao vận.
@@ -18,7 +18,7 @@ Bạn mở bảng `wallets` trong PostgreSQL lên tra cứu. Trước mắt ch�
 
 ---
 
-![Minh họa: Lệch 4,5 triệu tiền đối soát cuối ngày mà không biết sai ở đơn nào: Double-Entry Ledger và bộ máy Đối soát tự động chống lệch ví](/blog/s2-09-double-entry-ledger-automated-reconciliation.jpg)
+![Minh họa: s2-09-double-entry-ledger-automated-reconciliation](/blog/covers/s2-09-double-entry-ledger-automated-reconciliation.jpg)
 
 ### Tại sao `UPDATE balance` chắc chắn sẽ vỡ trận khi có tiền thật?
 

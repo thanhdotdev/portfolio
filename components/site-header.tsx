@@ -104,10 +104,54 @@ export function SiteHeader() {
     runCircularViewTransition(() => setTheme(dark ? "light" : "dark"), event);
   };
 
+  const handleNavClick = (href: string, event: ReactMouseEvent<HTMLAnchorElement>) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+      return;
+    }
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const behavior: ScrollBehavior = reduceMotion ? "auto" : "smooth";
+
+    if (href === "/" && pathname === "/") {
+      event.preventDefault();
+      if (window.location.hash) {
+        window.history.replaceState(null, "", "/");
+      }
+      window.scrollTo({ top: 0, behavior });
+      setHoveredHref(null);
+      return;
+    }
+
+    if (href.startsWith("/#") && pathname === "/") {
+      const id = href.slice(2);
+      const target = document.getElementById(id);
+      if (target) {
+        event.preventDefault();
+        if (window.location.hash !== `#${id}`) {
+          window.history.replaceState(null, "", `/#${id}`);
+        }
+        target.scrollIntoView({ behavior, block: "start" });
+        setHoveredHref(null);
+      }
+      return;
+    }
+
+    if (href === "/blog" && pathname === "/blog" && !window.location.search) {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior });
+      setHoveredHref(null);
+    }
+  };
+
   return (
     <header className="floating-nav-shell">
       <div className="floating-pill">
-        <Link href="/" className="pill-brand" aria-label="Trang chủ Võ Trung Thành">
+        <Link
+          href="/"
+          className="pill-brand"
+          aria-label="Trang chủ Võ Trung Thành"
+          onClick={(e) => handleNavClick("/", e)}
+        >
           {/*<span className="pill-dot" aria-hidden="true" />*/}
           <span>thành.</span>
         </Link>
@@ -139,6 +183,7 @@ export function SiteHeader() {
                 ref={(el) => {
                   linkRefs.current[link.href] = el;
                 }}
+                onClick={(e) => handleNavClick(link.href, e)}
                 onMouseEnter={() => setHoveredHref(link.href)}
                 onFocus={() => setHoveredHref(link.href)}
                 onBlur={() => setHoveredHref(null)}
@@ -162,7 +207,11 @@ export function SiteHeader() {
             {dark ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
           </button>
 
-          <Link href="/#contact" className="pill-cta">
+          <Link
+            href="/#contact"
+            className="pill-cta"
+            onClick={(e) => handleNavClick("/#contact", e)}
+          >
             Liên hệ <ArrowUpRight size={14} aria-hidden="true" />
           </Link>
 
@@ -181,7 +230,7 @@ export function SiteHeader() {
               <nav aria-label="Điều hướng di động" className="mobile-sheet-nav">
                 {[...navLinks, { href: "/#contact", label: "Liên hệ" }].map((link) => (
                   <SheetClose key={link.href} asChild>
-                    <Link href={link.href}>
+                    <Link href={link.href} onClick={(e) => handleNavClick(link.href, e)}>
                       {link.label}
                       <ArrowUpRight size={16} aria-hidden="true" />
                     </Link>

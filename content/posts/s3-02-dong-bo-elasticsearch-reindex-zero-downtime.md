@@ -5,7 +5,7 @@ date: "2026-12-15"
 category: "Database"
 series: "Hệ thống B2B & Tìm kiếm"
 order: 2
-cover: "/blog/s2-03-zero-downtime-migration-dual-write.jpg"
+cover: "/blog/covers/s3-02-dong-bo-elasticsearch-reindex-zero-downtime.jpg"
 tags: ["Database", "Production", "Go", "Elasticsearch", "CDC"]
 ---
 8h30 sáng thứ Hai, bộ phận CSKH của nền tảng quản lý đơn hàng & kho vận đa doanh nghiệp nổ điện thoại: khách hàng tìm mã vận đơn vừa cập nhật trạng thái "Đã giao thành công" thì màn hình vẫn hiện "Đang giao", còn một số đơn mới tạo 5 phút trước thì tìm hoài không thấy trên thanh search.
@@ -14,7 +14,7 @@ Tệ hơn, chiều hôm trước team Search vừa sửa mapping cho trường r
 
 Trên nền tảng B2B SaaS quản lý đơn hàng & kho vận, bảng `orders` có thể phình lên hàng chục, hàng trăm triệu dòng, kèm theo hàng nghìn tenant tra cứu liên tục theo mã đơn, số điện thoại người nhận, trạng thái, kho xuất và mốc thời gian. Nếu đồng bộ theo kiểu "ghi DB xong gọi thẳng Elasticsearch" và re-index kiểu "xóa đi làm lại", hệ thống sẽ sớm trả giá bằng dữ liệu lệch và downtime lúc cao điểm.
 
-![Minh họa: Đồng Bộ Elasticsearch Không Lệch Dữ Liệu & Re-Index 50 Triệu Bản Ghi Zero-Downtime](/blog/s2-03-zero-downtime-migration-dual-write.jpg)
+![Minh họa: s3-02-dong-bo-elasticsearch-reindex-zero-downtime](/blog/covers/s3-02-dong-bo-elasticsearch-reindex-zero-downtime.jpg)
 
 ## Bản chất bài toán: Tại sao đồng bộ DB sang Elasticsearch dễ lệch & Re-index dễ gãy?
 

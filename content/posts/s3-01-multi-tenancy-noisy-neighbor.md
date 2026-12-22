@@ -5,7 +5,7 @@ date: "2026-12-14"
 category: "System Design"
 series: "Hệ thống B2B & Tìm kiếm"
 order: 1
-cover: "/blog/s1-07-database-scaling.jpg"
+cover: "/blog/covers/s3-01-multi-tenancy-noisy-neighbor.jpg"
 tags: ["System Design", "Database", "Go", "Multi-Tenancy", "PostgreSQL"]
 ---
 Thứ Sáu đầu tháng, 10h15 sáng — khung giờ vàng chốt đơn flash sale của các chuỗi bán lẻ. Hệ thống quản lý đơn hàng & kho vận B2B SaaS của bạn bỗng nhiên báo latency tăng vọt từ 80ms lên 4.2 giây, CPU database chạm 98%, và hàng loạt shop nhỏ gọi hotline báo không tạo được vận đơn.
@@ -14,7 +14,7 @@ Mở dashboard soi query, bạn thấy thủ phạm không phải DDoS từ bên
 
 Nền tảng quản lý đơn hàng & kho vận B2B SaaS của chúng ta có quy mô cực kỳ lệch pha: một bên là hàng nghìn shop nhỏ vài chục đơn/ngày, bên kia là các chuỗi logistics hoặc thương hiệu lớn vài trăm nghìn đơn/ngày. Nếu thiết kế ranh giới tài nguyên lỏng lẻo, một "ông lớn" bật chế độ xả tải là đủ kéo cả chung cư sập điện.
 
-![Minh họa: Multi-Tenancy & Trị Bệnh "Hàng Xóm Ồn Ào": Khi Một Khách Enterprise Làm Tắc Cả Nền Tảng Kho Vận](/blog/s1-07-database-scaling.jpg)
+![Minh họa: s3-01-multi-tenancy-noisy-neighbor](/blog/covers/s3-01-multi-tenancy-noisy-neighbor.jpg)
 
 ## Bản chất bài toán Multi-Tenancy: Chia chung cư hay xây nhà riêng?
 

@@ -5,7 +5,7 @@ date: "2026-12-01"
 category: "Database"
 series: "Vận hành Hệ thống Quy mô lớn"
 order: 3
-cover: "/blog/s2-03-zero-downtime-migration-dual-write.jpg"
+cover: "/blog/covers/s2-03-zero-downtime-migration-dual-write.jpg"
 tags: ["Database", "Production", "Go", "Migration", "Dual-Write"]
 ---
 11h45 trưa thứ Tư, bảng `orders` của nền tảng giao vận vừa cán mốc 52 triệu dòng và đang gánh khoảng 1.800 giao dịch mỗi giây. Team Product cần ra mắt gói giao hàng đa điểm, yêu cầu tách cột tổng tiền `total_amount` sang cấu trúc lưu trữ chi tiết từng loại phí (`base_fare_cents`, `surge_fee_cents`) với kiểu `BIGINT` để tránh tràn số.
@@ -18,7 +18,7 @@ Mở màn hình giám sát PostgreSQL lên, hàng nghìn kết nối đang xếp
 
 ---
 
-![Minh họa: Chạy một lệnh ALTER TABLE làm treo hệ thống 15 phút: Zero-Downtime Migration và Dual-Write trên bảng 50 triệu dòng](/blog/s2-03-zero-downtime-migration-dual-write.jpg)
+![Minh họa: s2-03-zero-downtime-migration-dual-write](/blog/covers/s2-03-zero-downtime-migration-dual-write.jpg)
 
 ### Tại sao một lệnh ALTER TABLE lại chặn đứng cả hệ thống?
 

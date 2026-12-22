@@ -35,8 +35,8 @@ export const profile = {
   resume: "/cv/VoTrungThanh_Golang_Backend_Engineer.pdf",
   location: "TP. Hồ Chí Minh, Việt Nam",
   about: [
-    "Mình ưu tiên thiết kế hệ thống rõ ràng, dữ liệu nhất quán khi xử lý đồng thời và giữ tương thích ngược an toàn mỗi khi chuyển đổi dịch vụ đang chạy thực tế.",
-    "Ngoài code tính năng, mình thường chủ động viết kiểm thử tự động cho các luồng quan trọng (xác thực, đơn hàng, thanh toán) và làm công cụ vận hành nội bộ để việc phát hành, theo dõi log và rollback luôn nhẹ nhàng.",
+    "Mình ưu tiên viết code đơn giản, tường minh và dễ đọc. Khi thiết kế hệ thống, mình chú trọng cấu trúc tách bạch giữa các module để thuận tiện cho việc bảo trì và mở rộng về sau.",
+    "Ở mỗi sản phẩm tham gia, mình luôn muốn làm chỉn chu từ kiến trúc cốt lõi cho đến trải nghiệm và những chi tiết nhỏ khi đưa vào sử dụng.",
   ],
   experience: {
     company: "Fclick Solutions",
@@ -58,32 +58,32 @@ export const profile = {
 export const skillGroups: SkillGroup[] = [
   {
     id: "languages",
-    title: "Ngôn ngữ & Framework",
+    title: "Languages & Frameworks",
     items: ["Go", "Gin", "GORM", "Google Wire"],
   },
   {
     id: "architecture",
-    title: "Kiến trúc & API",
+    title: "Architecture & APIs",
     items: ["Microservices", "Clean Architecture", "RESTful API", "gRPC", "Protobuf", "WebSocket"],
   },
   {
     id: "data",
-    title: "Dữ liệu & Lưu trữ",
-    items: ["PostgreSQL", "MySQL", "Redis (Geospatial, Pub/Sub, Leases, Sessions)", "Amazon S3"],
+    title: "Data & Storage",
+    items: ["PostgreSQL", "MySQL", "Redis (GEO, Pub/Sub, Lock)", "Amazon S3"],
   },
   {
     id: "reliability",
-    title: "Độ tin cậy & Xử lý đồng thời",
+    title: "Reliability & Concurrency",
     items: ["State Machine", "Distributed Locking", "Idempotency", "Transactional Outbox", "ACID Transactions", "Rate Limiting"],
   },
   {
     id: "integrations",
-    title: "Tích hợp",
+    title: "Integrations",
     items: ["ZaloPay", "Green SM", "FCM", "Zalo OA / Mini App", "Passkey", "LLM Tool-Calling (Go)"],
   },
   {
     id: "tooling",
-    title: "Kiểm thử & Công cụ",
+    title: "Testing & Tooling",
     items: ["GitLab CI/CD", "Unit & Integration Testing", "Linux"],
   },
 ];

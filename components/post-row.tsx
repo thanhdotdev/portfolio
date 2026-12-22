@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import type { Post } from "@/lib/posts";
+import { formatDate, type Post } from "@/lib/posts";
 
-type PostRowData = Pick<Post, "slug" | "title" | "description" | "category" | "readingMinutes" | "demo">;
+type PostRowData = Pick<Post, "slug" | "title" | "description" | "date" | "readingMinutes" | "demo">;
 
 export function PostRow({ post, showDescription = false }: { post: PostRowData; showDescription?: boolean }) {
   return (
@@ -14,7 +14,8 @@ export function PostRow({ post, showDescription = false }: { post: PostRowData; 
         </div>
         <div className="spatial-post-right tabular">
           <span>
-            {post.category} · {post.readingMinutes} phút{post.demo ? " · Mẫu" : ""}
+            <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readingMinutes} phút
+            đọc{post.demo ? " · Mẫu" : ""}
           </span>
           <ArrowUpRight className="spatial-post-arrow" size={17} aria-hidden="true" />
         </div>

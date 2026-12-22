@@ -5,7 +5,7 @@ date: "2026-12-03"
 category: "Backend"
 series: "Vận hành Hệ thống Quy mô lớn"
 order: 4
-cover: "/blog/s2-04-stateful-websocket-reconnect-storm.jpg"
+cover: "/blog/covers/s2-04-stateful-websocket-reconnect-storm.jpg"
 tags: ["Backend", "System Design", "Go", "WebSocket", "Redis Pub/Sub"]
 ---
 18h00 thứ Sáu, giờ tan tầm Sài Gòn bắt đầu lất phất mưa. Trên hệ thống giao vận, khoảng 100.000 tài xế đang bật ứng dụng chạy ngoài đường, mỗi thiết bị gửi tọa độ GPS về máy chủ mỗi 3 giây — tương đương hơn **33.000 gói tin mỗi giây** đổ dồn về Backend.
@@ -18,7 +18,7 @@ Chưa dừng lại ở đó, khi một node WebSocket Gateway bất ngờ bị r
 
 ---
 
-![Minh họa: Khi 100.000 tài xế cùng gửi GPS mỗi 3 giây: Xử lý Reconnect Storm, Fan-out và Stateful WebSocket không sập RAM](/blog/s2-04-stateful-websocket-reconnect-storm.jpg)
+![Minh họa: s2-04-stateful-websocket-reconnect-storm](/blog/covers/s2-04-stateful-websocket-reconnect-storm.jpg)
 
 ### Từ cuộc gọi tổng đài sang đường dây bộ đàm
 

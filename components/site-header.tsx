@@ -26,9 +26,15 @@ const subscribe = () => () => {};
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const { resolvedTheme, setTheme } = useTheme();
+  const { theme, resolvedTheme, setTheme } = useTheme();
   const mounted = useSyncExternalStore(subscribe, () => true, () => false);
-  const dark = mounted && resolvedTheme === "dark";
+  const currentTheme: "dark" | "light" | "paper" = !mounted
+    ? "dark"
+    : theme === "paper"
+      ? "paper"
+      : resolvedTheme === "dark"
+        ? "dark"
+        : "light";
 
   const [scrollSection, setScrollSection] = useState<string>("top");
   const [hoveredHref, setHoveredHref] = useState<string | null>(null);
@@ -101,8 +107,17 @@ export function SiteHeader() {
   }, [activeHref, pathname]);
 
   const handleToggleTheme = (event: ReactMouseEvent<HTMLButtonElement>) => {
-    runCircularViewTransition(() => setTheme(dark ? "light" : "dark"), event);
+    const nextTheme =
+      currentTheme === "dark" ? "light" : currentTheme === "light" ? "paper" : "dark";
+    runCircularViewTransition(() => setTheme(nextTheme), event);
   };
+
+  const themeLabel =
+    currentTheme === "dark"
+      ? "Giao diện tối — bấm để chuyển sang sáng"
+      : currentTheme === "light"
+        ? "Giao diện sáng — bấm để chuyển sang Night Shift"
+        : "Chế độ Night Shift — bấm để chuyển sang tối";
 
   const handleNavClick = (href: string, event: ReactMouseEvent<HTMLAnchorElement>) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
@@ -202,9 +217,41 @@ export function SiteHeader() {
             type="button"
             className="pill-icon-btn"
             onClick={handleToggleTheme}
-            aria-label={dark ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"}
+            aria-label={themeLabel}
+            title={themeLabel}
           >
-            {dark ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
+            {currentTheme === "dark" ? (
+              <Moon size={16} aria-hidden="true" />
+            ) : currentTheme === "light" ? (
+              <Sun size={17} aria-hidden="true" />
+            ) : (
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path
+                  d="M12.4 8.5a3.5 3.5 0 1 0 3.1 5.1 2.7 2.7 0 0 1-3.1-5.1Z"
+                  fill="currentColor"
+                  stroke="none"
+                />
+                <path d="M12 2v2" />
+                <path d="M12 20v2" />
+                <path d="m4.93 4.93 1.41 1.41" />
+                <path d="m17.66 17.66 1.41 1.41" />
+                <path d="M2 12h2" />
+                <path d="M20 12h2" />
+                <path d="m6.34 17.66-1.41 1.41" />
+                <path d="m19.07 4.93-1.41 1.41" />
+              </svg>
+            )}
           </button>
 
           <Link

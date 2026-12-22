@@ -40,7 +40,14 @@ export function HeroDotCanvas() {
     if (!ctx) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let isDark = document.documentElement.classList.contains("dark");
+    const readThemeMode = (): "dark" | "light" | "paper" => {
+      const cls = document.documentElement.classList;
+      if (cls.contains("dark")) return "dark";
+      if (cls.contains("paper")) return "paper";
+      return "light";
+    };
+    let themeMode = readThemeMode();
+    let isDark = themeMode === "dark";
     let visible = true;
     let width = 0;
     let height = 0;
@@ -56,13 +63,17 @@ export function HeroDotCanvas() {
     };
 
     const waves: ClickWave[] = [];
-    const buildSprite = (darkMode: boolean) =>
-      createDotSprite(darkMode ? "250, 250, 255" : "9, 9, 11", darkMode ? 0.76 : 0.78);
-    let dotSprite = buildSprite(isDark);
+    const buildSprite = (mode: "dark" | "light" | "paper") => {
+      if (mode === "dark") return createDotSprite("250, 250, 255", 0.76);
+      if (mode === "paper") return createDotSprite("56, 46, 36", 0.78);
+      return createDotSprite("9, 9, 11", 0.78);
+    };
+    let dotSprite = buildSprite(themeMode);
 
     const themeObserver = new MutationObserver(() => {
-      isDark = document.documentElement.classList.contains("dark");
-      dotSprite = buildSprite(isDark);
+      themeMode = readThemeMode();
+      isDark = themeMode === "dark";
+      dotSprite = buildSprite(themeMode);
     });
     themeObserver.observe(document.documentElement, {
       attributes: true,

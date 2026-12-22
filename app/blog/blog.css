@@ -988,3 +988,24 @@
     font-size: 0.82rem;
   }
 }
+
+/* Warm Paper Blog Surfaces */
+.paper .blog-card:hover {
+  border-color: rgba(36, 31, 26, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 253, 248, 0.9), 0 8px 24px rgba(36, 31, 26, 0.065);
+}
+
+.paper .prose :not(pre) > code {
+  background: rgba(36, 31, 26, 0.06);
+  border-color: rgba(36, 31, 26, 0.11);
+}
+
+.paper .code-copy-btn {
+  border-color: rgba(36, 31, 26, 0.14);
+  background: rgba(249, 246, 240, 0.72);
+}
+
+.paper .code-copy-btn:hover {
+  background: #f9f6f0;
+  border-color: rgba(36, 31, 26, 0.26);
+}

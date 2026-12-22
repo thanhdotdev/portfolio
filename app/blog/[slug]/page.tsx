@@ -92,6 +92,15 @@ export async function generateMetadata({
           description: post.description,
           type: "article",
           publishedTime: post.date,
+          images: post.cover
+            ? [{ url: post.cover, width: 1344, height: 756, alt: post.title }]
+            : undefined,
+        },
+        twitter: {
+          card: "summary_large_image",
+          title: post.title,
+          description: post.description,
+          images: post.cover ? [post.cover] : undefined,
         },
       }
     : { title: "Không tìm thấy bài viết" };

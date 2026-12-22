@@ -16,8 +16,8 @@ import { runCircularViewTransition } from "@/lib/view-transition";
 
 const navLinks = [
   { href: "/", label: "Trang chủ" },
-  { href: "/#projects", label: "Dự án" },
-  { href: "/#craft", label: "Kinh nghiệm" },
+  { href: "/#projects", label: "Kinh nghiệm" },
+  { href: "/#skills", label: "Kỹ năng" },
   { href: "/blog", label: "Blog" },
 ] as const;
 
@@ -71,10 +71,10 @@ export function SiteHeader() {
     hoveredHref ??
     (pathname === "/blog" || pathname.startsWith("/blog/")
       ? "/blog"
-      : scrollSection === "projects"
+      : scrollSection === "projects" || scrollSection === "craft"
         ? "/#projects"
-        : scrollSection === "craft" || scrollSection === "skills" || scrollSection === "contact"
-          ? "/#craft"
+        : scrollSection === "skills" || scrollSection === "contact"
+          ? "/#skills"
           : scrollSection === "writing"
             ? "/blog"
             : "/");

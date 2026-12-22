@@ -685,102 +685,89 @@
   font-size: 0.88rem;
 }
 
-/* Editorial Timeline & Working Approach Split */
-.craft-editorial {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: clamp(32px, 5vw, 56px);
-  padding-top: clamp(28px, 4vw, 44px);
-  border-top: 1px solid var(--border);
-  align-items: start;
-}
-
-.craft-timeline {
+/* Unified Experience Group: Company Node + Connected Child Projects */
+.experience-group {
   position: relative;
-  margin: 0;
-  padding: 0 0 0 24px;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
 }
 
-.craft-timeline::before {
+.experience-group::before {
   content: "";
   position: absolute;
   left: 3px;
-  top: 8px;
-  bottom: 8px;
+  top: 44px;
+  bottom: 24px;
   width: 1px;
-  background: var(--border);
+  background: linear-gradient(180deg, var(--border-strong) 0%, var(--border) 88%, transparent 100%);
 }
 
-.craft-milestone {
+.experience-org-bar {
   position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 0 0 8px 28px;
 }
 
-.craft-milestone-dot {
+.experience-org-main {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 1rem;
+}
+
+.experience-org-dot {
   position: absolute;
-  left: -24px;
-  top: 6px;
+  left: 0;
+  top: 8px;
   width: 7px;
   height: 7px;
   border-radius: 999px;
-  background: var(--background);
-  border: 1.5px solid var(--border-strong);
-}
-
-.craft-milestone.is-current .craft-milestone-dot {
   background: var(--foreground);
-  border-color: var(--foreground);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--foreground) 12%, transparent);
+  flex-shrink: 0;
 }
 
-.craft-milestone-period {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  letter-spacing: 0.02em;
-  color: var(--muted-foreground);
-}
-
-.craft-milestone h3 {
-  margin-top: 6px;
-  font-size: 1.15rem;
+.experience-org-main strong {
   font-weight: 650;
-  letter-spacing: -0.02em;
-  line-height: 1.35;
   color: var(--foreground);
+  letter-spacing: -0.015em;
 }
 
-.craft-milestone-org {
-  font-weight: 500;
+.experience-org-sep {
+  color: var(--muted-foreground);
+  opacity: 0.55;
+}
+
+.experience-org-role {
   color: var(--muted-foreground);
 }
 
-.craft-milestone-list {
-  margin: 14px 0 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.craft-milestone-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 11px;
-  font-size: 0.9375rem;
-  line-height: 1.68;
+.experience-org-period {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
   color: var(--muted-foreground);
 }
 
-.craft-approach {
-  padding-left: clamp(28px, 4vw, 48px);
-  border-left: 1px solid var(--border);
+/* Compact Working Approach & Education Band */
+.craft-band {
+  padding-block: clamp(40px, 5.5vw, 68px);
+  border-top: 1px solid var(--border);
 }
 
-.craft-approach h3 {
+.craft-compact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(28px, 4.5vw, 56px);
+  align-items: start;
+}
+
+.craft-approach-main h2,
+.craft-edu-side h2 {
   font-size: 1.15rem;
   font-weight: 650;
   letter-spacing: -0.02em;
@@ -788,21 +775,52 @@
 }
 
 .craft-prose {
-  margin-top: 16px;
+  margin-top: 14px;
   color: var(--muted-foreground);
   font-size: 0.95rem;
   line-height: 1.75;
 }
 
 .craft-prose + .craft-prose {
+  margin-top: 12px;
+}
+
+.craft-edu-side {
+  padding-left: clamp(28px, 4vw, 48px);
+  border-left: 1px solid var(--border);
+}
+
+.craft-edu-block {
   margin-top: 14px;
 }
 
+.craft-edu-school {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.craft-edu-meta {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+.craft-edu-meta .tabular {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
 .craft-lang-meta {
-  margin-top: 24px;
-  padding-top: 18px;
+  margin-top: 18px;
+  padding-top: 16px;
   border-top: 1px solid var(--border);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   color: var(--muted-foreground);
 }
 
@@ -1170,15 +1188,15 @@
 
 @media (max-width: 960px) {
   .showcase-stage,
-  .craft-editorial,
+  .craft-compact-grid,
   .case-meta-grid,
   .case-block {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .craft-approach {
+  .craft-edu-side {
     padding-left: 0;
-    padding-top: 28px;
+    padding-top: 24px;
     border-left: 0;
     border-top: 1px solid var(--border);
   }
@@ -1527,20 +1545,24 @@
   }
 }
 
-/* Clean CV-Style All-Visible Project List */
+/* Clean CV-Style All-Visible Project List (Nested under Experience Spine) */
 .project-cv-list {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--border);
+  padding-left: 28px;
 }
 
 .project-cv-item {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 290px) minmax(0, 1fr);
-  gap: clamp(24px, 4vw, 56px);
-  padding-block: clamp(32px, 4.5vw, 52px);
-  border-bottom: 1px solid var(--border);
+  grid-template-columns: minmax(0, 276px) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 52px);
+  padding-block: clamp(28px, 4vw, 44px);
   align-items: start;
+}
+
+.project-cv-item + .project-cv-item {
+  border-top: 1px solid var(--border);
 }
 
 .project-cv-aside {

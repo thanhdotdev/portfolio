@@ -50,87 +50,78 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Projects — Clean CV-Style All-Visible Layout */}
+      {/* Experience & Projects — Unified CV Flow */}
       <section id="projects" className="spatial-section" aria-labelledby="projects-heading">
         <div className="spatial-section-head">
-          <h2 id="projects-heading">Dự án đã xây dựng</h2>
+          <h2 id="projects-heading">Kinh nghiệm &amp; Dự án</h2>
         </div>
 
-        <div className="project-cv-list">
-          {projects.map((project) => (
-            <article className="project-cv-item" key={project.id}>
-              <div className="project-cv-aside">
-                <h3>{project.title}</h3>
-                <p className="project-cv-category">{project.category}</p>
-                <p className="project-cv-role">{project.role}</p>
-                <p className="project-cv-period tabular">{project.period}</p>
-                <ul className="project-cv-tags" aria-label={`Công nghệ sử dụng trong ${project.title}`}>
-                  {project.tags.map((tag) => (
-                    <li key={tag}>{tag}</li>
-                  ))}
-                </ul>
-              </div>
+        <div className="experience-group">
+          <div className="experience-org-bar">
+            <div className="experience-org-main">
+              <span className="experience-org-dot" aria-hidden="true" />
+              <strong>{profile.experience.company}</strong>
+              <span className="experience-org-sep" aria-hidden="true">·</span>
+              <span className="experience-org-role">{profile.experience.role}</span>
+            </div>
+            <span className="experience-org-period tabular">{profile.experience.period}</span>
+          </div>
 
-              <div className="project-cv-body">
-                <p className="project-cv-summary">{project.summary}</p>
-                <ul className="project-cv-highlights">
-                  {project.highlights.map((item) => (
-                    <li key={item.label}>
-                      <span className="project-cv-bullet" aria-hidden="true" />
-                      <div>
-                        <strong>{item.label}:</strong> {item.detail}
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </article>
-          ))}
+          <div className="project-cv-list">
+            {projects.map((project) => (
+              <article className="project-cv-item" key={project.id}>
+                <div className="project-cv-aside">
+                  <h3>{project.title}</h3>
+                  <p className="project-cv-category">{project.category}</p>
+                  <p className="project-cv-role">{project.role}</p>
+                  <p className="project-cv-period tabular">{project.period}</p>
+                  <ul className="project-cv-tags" aria-label={`Công nghệ sử dụng trong ${project.title}`}>
+                    {project.tags.map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="project-cv-body">
+                  <p className="project-cv-summary">{project.summary}</p>
+                  <ul className="project-cv-highlights">
+                    {project.highlights.map((item) => (
+                      <li key={item.label}>
+                        <span className="project-cv-bullet" aria-hidden="true" />
+                        <div>
+                          <strong>{item.label}:</strong> {item.detail}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Experience & Engineering Background */}
-      <section id="craft" className="spatial-section" aria-labelledby="craft-heading">
-        <div className="spatial-section-head">
-          <h2 id="craft-heading">Kinh nghiệm &amp; Quá trình làm việc</h2>
-        </div>
-
-        <div className="craft-editorial">
-          <ol className="craft-timeline">
-            <li className="craft-milestone is-current">
-              <span className="craft-milestone-dot" aria-hidden="true" />
-              <p className="craft-milestone-period tabular">{profile.experience.period}</p>
-              <h3>
-                {profile.experience.role}
-                <span className="craft-milestone-org"> · {profile.experience.company}</span>
-              </h3>
-              <ul className="craft-milestone-list">
-                {profile.experience.responsibilities.map((item) => (
-                  <li key={item}>
-                    <span className="project-cv-bullet" aria-hidden="true" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </li>
-
-            <li className="craft-milestone">
-              <span className="craft-milestone-dot" aria-hidden="true" />
-              <p className="craft-milestone-period tabular">{profile.education.period}</p>
-              <h3>
-                {profile.education.school}
-                <span className="craft-milestone-org"> · {profile.education.program}</span>
-              </h3>
-            </li>
-          </ol>
-
-          <div className="craft-approach">
-            <h3>Cách làm việc</h3>
+      {/* Working Approach & Education — Compact Editorial Band */}
+      <section id="craft" className="craft-band" aria-label="Cách làm việc và Học vấn">
+        <div className="craft-compact-grid">
+          <div className="craft-approach-main">
+            <h2>Cách làm việc</h2>
             {profile.about.map((paragraph) => (
               <p className="craft-prose" key={paragraph}>
                 {paragraph}
               </p>
             ))}
+          </div>
+
+          <div className="craft-edu-side">
+            <h2>Học vấn &amp; Ngôn ngữ</h2>
+            <div className="craft-edu-block">
+              <p className="craft-edu-school">{profile.education.school}</p>
+              <p className="craft-edu-meta">
+                <span>{profile.education.program}</span>
+                <span className="tabular">{profile.education.period}</span>
+              </p>
+            </div>
             <p className="craft-lang-meta">{profile.languages}</p>
           </div>
         </div>

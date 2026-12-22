@@ -57,7 +57,7 @@ export function HeroDotCanvas() {
 
     const waves: ClickWave[] = [];
     const buildSprite = (darkMode: boolean) =>
-      createDotSprite(darkMode ? "244, 244, 248" : "9, 9, 11", darkMode ? 0.68 : 0.78);
+      createDotSprite(darkMode ? "250, 250, 255" : "9, 9, 11", darkMode ? 0.76 : 0.78);
     let dotSprite = buildSprite(isDark);
 
     const themeObserver = new MutationObserver(() => {
@@ -129,47 +129,65 @@ export function HeroDotCanvas() {
         ctx.clearRect(0, 0, width, height);
 
         const isMobile = width < 640;
-        const cols = isMobile ? 58 : 112;
-        const rows = isMobile ? 40 : 68;
-        const fov = isMobile ? 380 : 560;
-        const spanX = isMobile ? Math.max(760, width * 1.6) : Math.max(1560, width * 1.25);
+        const cols = isMobile ? 76 : 152;
+        const rows = isMobile ? 38 : 64;
+        const fov = isMobile ? 390 : 570;
+        const spanX = isMobile ? Math.max(780, width * 1.65) : Math.max(1620, width * 1.3);
         const zNear = -360;
-        const spanZ = 1020;
+        const spanZ = 1080;
 
         while (waves.length > 0 && now - waves[0].start > 2800) waves.shift();
 
-        const camTiltX = 0.46 + (pointer.sy - 0.5) * 0.06;
-        const camYaw = (pointer.sx - 0.5) * 0.09;
+        const camTiltX = 0.5 + (pointer.sy - 0.5) * 0.055;
+        const camYaw = (pointer.sx - 0.5) * 0.085;
         const cosX = Math.cos(camTiltX);
         const sinX = Math.sin(camTiltX);
         const cosY = Math.cos(camYaw);
         const sinY = Math.sin(camYaw);
 
         const centerX = width < 760 ? width * 0.52 : width * 0.58;
-        const centerY = height * 0.72;
+        const centerY = isMobile ? height * 0.7 : height * 0.65;
 
         const pNormX = (pointer.sx - 0.5) * spanX * 0.78;
         const pNormZ = zNear + (1 - pointer.sy) * spanZ * 0.78;
-        const pointerRadius = 215;
+        const pointerRadius = 220;
         const pointerRadiusSq = pointerRadius * pointerRadius;
 
         for (let r = rows - 1; r >= 0; r--) {
           const rz = r / (rows - 1);
           const zWorld = zNear + rz * spanZ;
-          const horizonFade = Math.pow(1 - rz, 1.18);
+          const horizonFade = isDark
+            ? Math.pow(1 - rz, 0.76)
+            : Math.pow(1 - rz, 0.82);
 
           for (let c = 0; c < cols; c++) {
             const rx = c / (cols - 1) - 0.5;
             const xWorld = rx * spanX;
 
-            // Fine Mist — balanced serene-yet-alive monochrome 3D swells
-            const w1 =
-              Math.sin(xWorld * 0.0102 + t * 0.78) * Math.cos(zWorld * 0.0106 - t * 0.52);
-            const w2 = Math.cos((xWorld - zWorld * 0.82) * 0.0082 + t * 0.48);
-            const surge = Math.sin(xWorld * 0.0058 - zWorld * 0.0088 - t * 0.62);
-            let yWave = w1 * 22 + w2 * 11 + surge * 7;
-            const crest = Math.max(0, w1 * 0.54 + w2 * 0.28 + surge * 0.18 + 0.4);
-            let energy = Math.pow(crest, 1.15) * 0.76;
+            // Sculpted Topographic Mist — serene domain-warped ridge ribbons
+            const warpX =
+              Math.sin(zWorld * 0.0052 - t * 0.36) * 145 +
+              Math.cos(xWorld * 0.0042 + t * 0.28) * 88;
+            const warpZ = Math.sin(xWorld * 0.0046 + t * 0.31) * 82;
+            const wx = xWorld + warpX * 0.54;
+            const wz = zWorld + warpZ;
+
+            const swell =
+              Math.sin(wx * 0.0066 + wz * 0.005 - t * 0.5) * 0.56 +
+              Math.cos(wx * 0.0044 - wz * 0.0072 + t * 0.38) * 0.44;
+
+            const rRaw1 = Math.sin(wx * 0.009 - wz * 0.0084 - t * 0.44);
+            const rRaw2 = Math.cos(wx * 0.0062 + wz * 0.0108 + t * 0.32);
+            const ridge1 = 1 - Math.sqrt(rRaw1 * rRaw1 + 0.032);
+            const ridge2 = 1 - Math.sqrt(rRaw2 * rRaw2 + 0.05);
+            const ridge = Math.max(0, ridge1 * 0.64 + ridge2 * 0.36);
+
+            const elev = Math.min(
+              1,
+              Math.max(0, ridge * 0.72 + (swell * 0.5 + 0.5) * 0.38 - 0.06)
+            );
+            let yWave = 24 - elev * 64;
+            let energy = Math.pow(elev, isDark ? 1.72 : 1.85);
 
             if (pointer.active) {
               const dx = xWorld - pNormX;
@@ -178,31 +196,31 @@ export function HeroDotCanvas() {
               if (distSq < pointerRadiusSq) {
                 const lift = Math.cos((Math.sqrt(distSq) / pointerRadius) * (Math.PI / 2));
                 const smoothLift = lift * lift;
-                yWave -= smoothLift * 26;
-                energy += smoothLift * 0.85;
+                yWave -= smoothLift * 24;
+                energy = Math.min(1.25, energy + smoothLift * 0.72);
               }
             }
 
             for (let wi = 0; wi < waves.length; wi++) {
               const w = waves[wi];
               const age = (now - w.start) * 0.001;
-              const wx = (w.x / width - 0.5) * spanX * 0.78;
-              const wz = zNear + (1 - w.y / height) * spanZ * 0.78;
-              const d = Math.hypot(xWorld - wx, zWorld - wz);
+              const clickX = (w.x / width - 0.5) * spanX * 0.78;
+              const clickZ = zNear + (1 - w.y / height) * spanZ * 0.78;
+              const d = Math.hypot(xWorld - clickX, zWorld - clickZ);
               const ring = age * 255;
               const band = Math.abs(d - ring);
               if (band < 96) {
                 const decay = Math.max(0, 1 - age / 2.7);
                 const crestWave = Math.cos((band / 96) * (Math.PI / 2)) * decay;
                 yWave -= crestWave * 28;
-                energy += crestWave * 0.92;
+                energy = Math.min(1.3, energy + crestWave * 0.85);
               }
             }
 
             const x1 = xWorld * cosY - zWorld * sinY;
             const z1 = xWorld * sinY + zWorld * cosY;
             const y2 = yWave * cosX - z1 * sinX;
-            const z2 = yWave * sinX + z1 * cosX + 490;
+            const z2 = yWave * sinX + z1 * cosX + 485;
 
             if (z2 <= 50) continue;
             const scale = fov / z2;
@@ -214,19 +232,21 @@ export function HeroDotCanvas() {
             const leftFade =
               width < 760
                 ? isDark
-                  ? 0.55
+                  ? 0.62
                   : 0.48
-                : Math.min(1, Math.max(isDark ? 0.24 : 0.16, (sx / width - 0.02) / 0.46));
-            const bottomFade = Math.min(1, Math.max(0, (height - sy) / 36));
+                : isDark
+                  ? Math.min(1, Math.max(0.2, (sx / width - 0.06) / 0.42))
+                  : Math.min(1, Math.max(0.12, (sx / width - 0.1) / 0.44));
+            const bottomFade = Math.min(1, Math.max(0, (height - sy) / 34));
             const rawAlpha = isDark
-              ? (0.11 + energy * 0.7) * horizonFade * leftFade * bottomFade
-              : (0.24 + energy * 0.88) * Math.pow(1 - rz, 0.96) * leftFade * bottomFade;
-            const alpha = Math.min(isDark ? 0.92 : 0.88, rawAlpha);
-            if (alpha < 0.025) continue;
+              ? (0.11 + energy * 1.05) * horizonFade * leftFade * bottomFade
+              : (0.12 + energy * 0.94) * horizonFade * leftFade * bottomFade;
+            const alpha = Math.min(isDark ? 0.98 : 0.92, rawAlpha);
+            if (alpha < 0.02) continue;
 
             const dotR = isDark
-              ? Math.min(1.4, Math.max(0.65, (0.72 + energy * 0.52) * scale))
-              : Math.min(1.62, Math.max(0.84, (0.88 + energy * 0.58) * scale));
+              ? Math.min(1.56, Math.max(0.72, (0.76 + energy * 0.72) * scale))
+              : Math.min(1.62, Math.max(0.76, (0.78 + energy * 0.72) * scale));
             ctx.globalAlpha = alpha;
             ctx.drawImage(dotSprite, sx - dotR, sy - dotR, dotR * 2, dotR * 2);
           }

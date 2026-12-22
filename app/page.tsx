@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDownToLine, ArrowUpRight, Check, Mail, Phone } from "lucide-react";
+import { ArrowDownToLine, ArrowUpRight, Mail, Phone } from "lucide-react";
 import { CopyContact } from "@/components/copy-contact";
 import { HeroDotCanvas } from "@/components/hero-dot-canvas";
 import { SkillsMatrix } from "@/components/skills-matrix";
@@ -95,38 +95,43 @@ export default function Home() {
           <h2 id="craft-heading">Kinh nghiệm &amp; Quá trình làm việc</h2>
         </div>
 
-        <div className="craft-grid">
-          <div className="craft-surface">
-            <h3>
-              {profile.experience.role} · {profile.experience.company}
-            </h3>
-            <p className="craft-period tabular">{profile.experience.period}</p>
+        <div className="craft-editorial">
+          <ol className="craft-timeline">
+            <li className="craft-milestone is-current">
+              <span className="craft-milestone-dot" aria-hidden="true" />
+              <p className="craft-milestone-period tabular">{profile.experience.period}</p>
+              <h3>
+                {profile.experience.role}
+                <span className="craft-milestone-org"> · {profile.experience.company}</span>
+              </h3>
+              <ul className="craft-milestone-list">
+                {profile.experience.responsibilities.map((item) => (
+                  <li key={item}>
+                    <span className="project-cv-bullet" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </li>
 
-            <ul className="craft-bullets">
-              {profile.experience.responsibilities.map((item) => (
-                <li key={item}>
-                  <Check size={16} aria-hidden="true" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+            <li className="craft-milestone">
+              <span className="craft-milestone-dot" aria-hidden="true" />
+              <p className="craft-milestone-period tabular">{profile.education.period}</p>
+              <h3>
+                {profile.education.school}
+                <span className="craft-milestone-org"> · {profile.education.program}</span>
+              </h3>
+            </li>
+          </ol>
 
-            <div className="craft-edu">
-              <span>
-                <strong>{profile.education.school}</strong> · {profile.education.program}
-              </span>
-              <span className="tabular">{profile.education.period}</span>
-            </div>
-            <p className="mt-2 text-sm text-muted-foreground">{profile.languages}</p>
-          </div>
-
-          <div className="craft-surface">
+          <div className="craft-approach">
             <h3>Cách làm việc</h3>
             {profile.about.map((paragraph) => (
               <p className="craft-prose" key={paragraph}>
                 {paragraph}
               </p>
             ))}
+            <p className="craft-lang-meta">{profile.languages}</p>
           </div>
         </div>
       </section>

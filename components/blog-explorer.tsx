@@ -8,8 +8,8 @@ import { ChevronDown, Search, X } from "lucide-react";
 import { normalizeVietnamese } from "@/lib/headings";
 import type { Post } from "@/lib/posts";
 
-const INITIAL_COUNT = 15;
-const LOAD_STEP = 15;
+const INITIAL_COUNT = 9;
+const LOAD_STEP = 9;
 
 export type BlogSummary = Omit<Post, "content"> & {
   formattedDate: string;
@@ -76,7 +76,7 @@ function BlogExplorerInner({ posts, urlQuery }: { posts: BlogSummary[]; urlQuery
             type="search"
             value={query}
             onChange={(e) => updateQuery(e.target.value)}
-            placeholder="Tìm bài viết (vd: outbox, redis, go...)"
+            placeholder="Tìm bài viết"
             autoComplete="off"
           />
           {hasQuery && (

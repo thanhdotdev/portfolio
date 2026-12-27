@@ -28,10 +28,9 @@ export default function BlogPage() {
   return (
     <div className="pb-20">
       <header className="blog-hero">
-        {/*<p className="blog-eyebrow">BLOG</p>*/}
         <h1>Ghi chép kỹ thuật</h1>
         <p>
-            Bài viết về Go, phát triển backend, kiến trúc hệ thống và những bài học từ thực tế.
+            Go, backend, và những bài học thực chiến khi vận hành hệ thống.
         </p>
       </header>
       <BlogExplorer posts={posts} />
